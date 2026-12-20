@@ -182,6 +182,10 @@
     }
     .area-yuzawa { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.38); }
     .area-minami { background: rgba(129,140,248,0.16); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.42); }
+    .st-open { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.5); }
+    .st-sight { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.5); }
+    .st-delayed { background: rgba(245,158,11,0.18); color: #fbbf24; border: 1px solid rgba(245,158,11,0.5); }
+    .st-closed { background: rgba(239,68,68,0.2); color: #fca5a5; border: 1px solid rgba(239,68,68,0.55); }
     .wx-strip {
       display: flex;
       align-items: center;
@@ -318,10 +322,11 @@
 </div>
 
 <script>
-  // Optional zero-script override: paste a published Google Sheet CSV URL here to show temporary front-desk notes.
-  // Leave blank for zero-maintenance directory mode (recommended).
-  // Expected columns: Resort_Code, Note_EN, Note_JP, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
+  // Optional zero-script override: paste your published Google Sheet CSV URL below to enable sudden front-desk alerts.
+  // Alerts & status pills auto-expire after STATUS_TTL_HOURS (default: 48h) so forgotten entries never stay stale.
+  // Expected columns: Resort_Code, Resort_JP, Status (open|sight|delayed|closed), Note_JP, Note_EN, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
   const STATUS_SHEET_CSV = '';
+  const STATUS_TTL_HOURS = 48;
   const WX_CACHE_KEY = 'yuzawa_resort_wx_v2';
   const WX_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
 
@@ -357,6 +362,12 @@
     areaLabels: {
       yuzawa: { en: 'Yuzawa Town', jp: '湯沢町', zh_tr: '湯澤町', zh_si: '汤泽町', ko: '유자와정' },
       minami: { en: 'Minamiuonuma', jp: '南魚沼市', zh_tr: '南魚沼市', zh_si: '南鱼沼市', ko: '미나미우오누마' }
+    },
+    statusLabels: {
+      open:    { en: 'Open', jp: '営業中', zh_tr: '營業中', zh_si: '营业中', ko: '영업 중' },
+      sight:   { en: 'Sightseeing', jp: '観光営業', zh_tr: '觀光營業', zh_si: '观光营业', ko: '관광 운행' },
+      delayed: { en: 'Delayed', jp: '見合わせ・延期', zh_tr: '暫緩・延期', zh_si: '暂缓・延期', ko: '지연·연기' },
+      closed:  { en: 'Closed', jp: '運休・休止', zh_tr: '停運・暫停', zh_si: '停运・暂停', ko: '운휴·휴업' }
     },
     btnStatus: { en: 'Official Status ↗', jp: '公式営業情報 ↗', zh_tr: '官方即時狀況 ↗', zh_si: '官方实时状况 ↗', ko: '공식 운영 현황 ↗' },
     btnCam: { en: 'Live Camera ↗', jp: 'ライブカメラ ↗', zh_tr: '即時影像 ↗', zh_si: '实时画面 ↗', ko: '라이브 카메라 ↗' },
@@ -764,12 +775,20 @@
     grid.innerHTML = items.map(r => {
       const name = r.names[currentLang] || r.names.en;
       const showJp = currentLang !== 'jp';
-      const areaCls = r.area === 'minami' ? 'area-minami' : 'area-yuzawa';
-      const areaLabel = UI.areaLabels[r.area][currentLang];
+      const statusMap = { open: 'st-open', sight: 'st-sight', delayed: 'st-delayed', closed: 'st-closed' };
+      const hasFreshStatus = Boolean(r.liveStatus && statusMap[r.liveStatus]);
+      const pillCls = hasFreshStatus ? statusMap[r.liveStatus] : (r.area === 'minami' ? 'area-minami' : 'area-yuzawa');
+      const pillLabel = hasFreshStatus
+        ? (UI.statusLabels[r.liveStatus][currentLang] || UI.statusLabels[r.liveStatus].en)
+        : UI.areaLabels[r.area][currentLang];
       const baseNote = r.notes[currentLang] || r.notes.en;
-      const overrideNote = r.overrideNotes && (r.overrideNotes[currentLang] || r.overrideNotes.en);
-      const overrideHeader = (r.snow || overrideNote)
-        ? `<div class="override-line">${r.snow ? `❄️ ${escapeHtml(r.snow)}` : ''}${r.updated ? ` · ${escapeHtml(r.updated)}` : ''}${overrideNote ? ` ${escapeHtml(overrideNote)}` : ''}</div>`
+      const overrideNote = r.overrideNotes && (r.overrideNotes[currentLang] || r.overrideNotes.jp || r.overrideNotes.en);
+      const parts = [];
+      if (r.snow) parts.push(`❄️ ${escapeHtml(r.snow)}`);
+      if (r.updated) parts.push(escapeHtml(r.updated));
+      const prefix = parts.length ? `${parts.join(' · ')}${overrideNote ? ' — ' : ''}` : '';
+      const overrideHeader = (parts.length || overrideNote)
+        ? `<div class="override-line">${prefix}${overrideNote ? escapeHtml(overrideNote) : ''}</div>`
         : '';
       return `
         <div class="card">
@@ -778,7 +797,7 @@
               <div class="resort-name">${escapeHtml(name)}</div>
               ${showJp ? `<div class="resort-jp">${escapeHtml(r.names.jp)}</div>` : ''}
             </div>
-            <span class="area-pill ${areaCls}">${escapeHtml(areaLabel)}</span>
+            <span class="area-pill ${pillCls}">${escapeHtml(pillLabel)}</span>
           </div>
           ${renderWxStrip(r)}
           <div class="meta-note">${overrideHeader}${escapeHtml(baseNote)}</div>
@@ -863,19 +882,68 @@
     });
   });
 
+  // Quote-safe CSV parser (handles commas, quotes, and line breaks inside cells)
+  function parseCsvRows(text) {
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const next = text[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = false; }
+        else { cell += ch; }
+      } else {
+        if (ch === '"') { inQuotes = true; }
+        else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+        else if (ch === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; }
+        else if (ch !== '\r') { cell += ch; }
+      }
+    }
+    if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+    return rows;
+  }
+
+  function isFreshTimestamp(raw) {
+    if (!raw) return false;
+    const norm = String(raw).trim().replace(/\//g, '-');
+    // Accept YYYY-MM-DD or YYYY-MM-DD HH:MM (treated as JST +09:00)
+    const m = norm.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+    if (!m) return false;
+    const pad = n => String(n).padStart(2, '0');
+    const iso = `${m[1]}-${pad(m[2])}-${pad(m[3])}T${pad(m[4] || '23')}:${pad(m[5] || '59')}:00+09:00`;
+    const ts = Date.parse(iso);
+    if (Number.isNaN(ts)) return false;
+    const ageHours = (Date.now() - ts) / 3600000;
+    return ageHours >= -24 && ageHours <= STATUS_TTL_HOURS;
+  }
+
   // Optional live Google Sheet CSV override (no scripts needed; leave STATUS_SHEET_CSV blank to disable)
+  // Expected columns: Resort_Code, Resort_JP, Status, Note_JP, Note_EN, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
   if (STATUS_SHEET_CSV) {
     fetch(STATUS_SHEET_CSV).then(r => r.text()).then(csv => {
-      const lines = csv.trim().split(/\r?\n/).slice(1);
-      lines.forEach(line => {
-        const cols = line.split(',').map(s => s.replace(/^"|"$/g, '').trim());
-        const target = RESORTS.find(x => x.code === cols[0]);
+      const rows = parseCsvRows(csv).slice(1);
+      rows.forEach(cols => {
+        const target = RESORTS.find(x => x.code === (cols[0] || '').toUpperCase());
         if (!target) return;
-        target.overrideNotes = {
-          en: cols[1] || '', jp: cols[2] || '', zh_tr: cols[3] || '', zh_si: cols[4] || '', ko: cols[5] || ''
+        const statusRaw = (cols[2] || '').toLowerCase().trim();
+        const updatedRaw = (cols[9] || '').trim();
+        if (!isFreshTimestamp(updatedRaw)) return; // Auto-expire stale rows back to safe defaults
+        if (['open', 'sight', 'delayed', 'closed'].includes(statusRaw)) {
+          target.liveStatus = statusRaw;
+        }
+        const notes = {
+          jp: cols[3] || '',
+          en: cols[4] || '',
+          zh_tr: cols[5] || '',
+          zh_si: cols[6] || '',
+          ko: cols[7] || ''
         };
-        if (cols[6]) target.snow = cols[6];
-        if (cols[7]) target.updated = cols[7];
+        if (Object.values(notes).some(Boolean)) target.overrideNotes = notes;
+        if (cols[8]) target.snow = cols[8];
+        target.updated = updatedRaw;
       });
       renderGrid();
     }).catch(() => {});
