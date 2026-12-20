@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yuzawa &amp; Minamiuonuma Ski Resort Status &amp; Cameras</title>
+  <meta name="description" content="Official status links, live cameras, and mid-mountain weather estimates for 18 ski resorts in Yuzawa Town and Minamiuonuma, Niigata.">
+  <meta property="og:title" content="Yuzawa &amp; Minamiuonuma Ski Resort Status &amp; Cameras">
+  <meta property="og:description" content="Direct official status links and live cameras for 18 resorts across Yuzawa Town and Minamiuonuma (EN / JP / 繁 / 简 / 한국어).">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎿</text></svg>">
   <style>
     :root {
       --bg: #0f172a;
@@ -308,7 +313,7 @@
   <div class="grid" id="resortGrid"></div>
 
   <div class="footer" id="footerNote">
-    Official Yuzawa Town summary: <a href="https://www.e-yuzawa.gr.jp/ski-print/" target="_blank" rel="noopener noreferrer">e-yuzawa.gr.jp/ski-print/</a> (<a href="https://www.e-yuzawa.gr.jp/ski/" target="_blank" rel="noopener noreferrer">multilingual view</a>). Minamiuonuma resorts (Ishiuchi Maruyama &amp; Maiko) are maintained on their own official sites because no unified town table exists. Weather estimates by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0). Optional staff-notice hook: set <code>STATUS_SHEET_CSV</code> to a published Google Sheet CSV URL to display temporary front-desk notes without editing HTML.
+    Official Yuzawa Town summary: <a href="https://www.e-yuzawa.gr.jp/ski-print/" target="_blank" rel="noopener noreferrer">e-yuzawa.gr.jp/ski-print/</a> (<a href="https://www.e-yuzawa.gr.jp/ski/" target="_blank" rel="noopener noreferrer">multilingual view</a>). All 7 Minamiuonuma resorts link to their own official sites because no unified municipal live table exists. Weather estimates by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0). Optional staff-notice hook: set <code>STATUS_SHEET_CSV</code> to a published Google Sheet CSV URL to display temporary front-desk notes without editing HTML.
   </div>
 </div>
 
@@ -329,11 +334,11 @@
       ko: '스키장 공식 운영 현황 & 라이브 카메라'
     },
     townBoard: {
-      en: '📋 Yuzawa Town Official Board (JP) ↗',
+      en: '📋 Yuzawa Town Official Ski Info ↗',
       jp: '📋 湯沢町公式 積雪・営業一覧 ↗',
-      zh_tr: '📋 湯澤町官方積雪與營業一覽 (日文) ↗',
-      zh_si: '📋 汤泽町官方积雪与营业一览 (日文) ↗',
-      ko: '📋 유자와정 공식 적설·운영 현황 (일어) ↗'
+      zh_tr: '📋 湯澤町官方滑雪資訊 ↗',
+      zh_si: '📋 汤泽町官方滑雪信息 ↗',
+      ko: '📋 유자와정 공식 스키 정보 ↗'
     },
     backServices: { en: '← Services Guide', jp: '← 駅サービス案内', zh_tr: '← 車站服務指南', zh_si: '← 车站服务指南', ko: '← 역 서비스 안내' },
     backTransit: { en: '🚌 Bus & Shuttle Times', jp: '🚌 バス・シャトル時刻表', zh_tr: '🚌 巴士・接駁車時刻表', zh_si: '🚌 巴士・接驳车时刻表', ko: '🚌 버스·셔틀 시간표' },
@@ -558,6 +563,81 @@
         zh_si: '位于温泉街附近的缓坡与雪地游乐场，开放状况请确认官网或汤泽町一览表。',
         ko: '온천가 인근의 완만한 눈놀이·초급 슬로프. 운영 여부는 공식 사이트나 유자와정 현황판을 확인하세요.'
       }
+    },
+    {
+      code: 'JOETSU_KOKUSAI',
+      area: 'minami',
+      lat: 37.058, lon: 138.867, elev: 650,
+      names: { en: 'Joetsu Kokusai', jp: '上越国際スキー場', zh_tr: '上越國際滑雪場', zh_si: '上越国际滑雪场', ko: '조에쓰 고쿠사이' },
+      statusUrl: 'https://jkokusai.co.jp/ski/gelande/',
+      camUrl: '',
+      notes: {
+        en: 'Large 4-zone resort right outside Joetsu Kokusai Ski-jo-mae Station (JR Joetsu Line).',
+        jp: 'JR上越線「上越国際スキー場前駅」直結のビッグゲレンデ。最新状況は公式コンディションページをご確認ください。',
+        zh_tr: 'JR上越線上越國際滑雪場前站直達的大型雪場，請查看官方雪況頁面。',
+        zh_si: 'JR上越线上越国际滑雪场前站直达的大型雪场，请查看官方雪况页面。',
+        ko: 'JR 조에쓰선 조에쓰고쿠사이스키조마에역 직결 대형 스키장. 공식 컨디션 페이지를 확인하세요.'
+      }
+    },
+    {
+      code: 'HAKKAISAN',
+      area: 'minami',
+      lat: 37.110, lon: 138.940, elev: 800,
+      names: { en: 'Muikamachi Hakkaisan', jp: '六日町八海山スキー場', zh_tr: '六日町八海山滑雪場', zh_si: '六日町八海山滑雪场', ko: '무이카마치 핫카이산' },
+      statusUrl: 'https://www.princehotels.co.jp/amuse/hakkaisan/',
+      camUrl: 'https://www.youtube.com/@hakkai39',
+      notes: {
+        en: 'Steep ropeway-served terrain & official YouTube live stream channel in Muikamachi.',
+        jp: 'ロープウェイで行く本格派ゲレンデ。公式YouTubeチャンネルでライブカメラ映像も配信中。',
+        zh_tr: '搭纜車直達的進階雪場，官方 YouTube 頻道提供即時影像。',
+        zh_si: '搭缆车直达的进阶雪场，官方 YouTube 频道提供实时画面。',
+        ko: '로프웨이로 이동하는 상급자 인기 스키장. 공식 YouTube 채널에서 라이브 영상 제공.'
+      }
+    },
+    {
+      code: 'MUICA',
+      area: 'minami',
+      lat: 37.068, lon: 138.852, elev: 520,
+      names: { en: 'Muica Snow Resort', jp: 'ムイカスノーリゾート', zh_tr: 'Muica 滑雪度假村', zh_si: 'Muica 滑雪度假村', ko: '무이카 스노 리조트' },
+      statusUrl: 'https://www.muikamachi.com/ski/',
+      camUrl: '',
+      notes: {
+        en: 'Wide panoramic slope near Muikamachi IC / free weekend shuttle from Muikamachi Station.',
+        jp: '六日町ICから車5分。絶景のワイドゲレンデ。営業・積雪状況は公式サイトでご確認ください。',
+        zh_tr: '鄰近六日町交流道的寬闊景觀雪道，營業與積雪狀況請至官網確認。',
+        zh_si: '邻近六日町高速口的宽阔景观雪道，营业与积雪状况请至官网确认。',
+        ko: '무이카마치 IC 인근의 탁 트인 전망 슬로프. 운영 및 적설 현황은 공식 사이트에서 확인하세요.'
+      }
+    },
+    {
+      code: 'HAKKAISANROKU',
+      area: 'minami',
+      lat: 37.136, lon: 138.947, elev: 450,
+      names: { en: 'Hakkaisanroku', jp: '八海山麓スキー場', zh_tr: '八海山麓滑雪場', zh_si: '八海山麓滑雪场', ko: '핫카이산로쿠' },
+      statusUrl: 'https://hakkai36.com/gelande_info/',
+      camUrl: '',
+      notes: {
+        en: 'Community-friendly slopes & sledding zone near Urasa / Muikamachi area.',
+        jp: 'そり専用ゲレンデや初心者向けコースのあるローカルスキー場。最新状況は公式サイトをご確認ください。',
+        zh_tr: '設有雪橇區與初學者雪道的社區型雪場，最新狀況請至官網確認。',
+        zh_si: '设有雪橇区与初学者雪道的社区型雪场，最新状况请至官网确认。',
+        ko: '썰매 전용 구역과 초급 코스를 갖춘 지역 스키장. 최신 현황은 공식 사이트를 확인하세요.'
+      }
+    },
+    {
+      code: 'CHATEAU_SHIOZAWA',
+      area: 'minami',
+      lat: 37.043, lon: 138.864, elev: 440,
+      names: { en: 'Chateau Shiozawa', jp: 'シャトー塩沢スキー場', zh_tr: 'Chateau 鹽澤滑雪場', zh_si: 'Chateau 盐泽滑雪场', ko: '샤토 시오자와' },
+      statusUrl: 'https://chateau-shiozawa.jp/',
+      camUrl: '',
+      notes: {
+        en: 'Relaxed gentle slopes popular with families & beginners in Shiozawa.',
+        jp: '緩斜面が中心のファミリー・初心者向けゲレンデ。最新状況は公式サイトでご確認ください。',
+        zh_tr: '以緩坡為主、適合親子與初學者的雪場，最新狀況請至官網確認。',
+        zh_si: '以缓坡为主、适合亲子与初学者的雪场，最新状况请至官网确认。',
+        ko: '완만한 사면 위주의 가족·초급자 친화형 스키장. 최신 현황은 공식 사이트에서 확인하세요.'
+      }
     }
   ];
 
@@ -586,8 +666,14 @@
     return { icon: map[key].icon, text: map[key][lang] || map[key].en };
   }
 
-  let currentLang = new URLSearchParams(location.search).get('lang') || 'en';
-  if (!['en','jp','zh_tr','zh_si','ko'].includes(currentLang)) currentLang = 'en';
+  const VALID_LANGS = ['en', 'jp', 'zh_tr', 'zh_si', 'ko'];
+  const HTML_LANG_MAP = { en: 'en', jp: 'ja', zh_tr: 'zh-Hant', zh_si: 'zh-Hans', ko: 'ko' };
+  const LANG_STORAGE_KEY = 'yuzawa_ski_lang_v1';
+  let currentLang = new URLSearchParams(location.search).get('lang') || '';
+  if (!VALID_LANGS.includes(currentLang)) {
+    try { currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en'; } catch (_) { currentLang = 'en'; }
+  }
+  if (!VALID_LANGS.includes(currentLang)) currentLang = 'en';
   let currentFilter = 'all';
   let wxState = 'loading'; // loading | ok | err
   let wxUpdatedTime = '';
@@ -609,8 +695,20 @@
   }
 
   function applyUI() {
+    document.documentElement.lang = HTML_LANG_MAP[currentLang] || 'en';
+    document.title = UI.title[currentLang];
+    try { localStorage.setItem(LANG_STORAGE_KEY, currentLang); } catch (_) {}
+    try {
+      const nextUrl = new URL(location.href);
+      nextUrl.searchParams.set('lang', currentLang);
+      history.replaceState(null, '', nextUrl.toString());
+    } catch (_) {}
     document.getElementById('pageTitle').textContent = UI.title[currentLang];
-    document.getElementById('linkTownBoard').textContent = UI.townBoard[currentLang];
+    const tb = document.getElementById('linkTownBoard');
+    tb.textContent = UI.townBoard[currentLang];
+    tb.href = currentLang === 'jp'
+      ? 'https://www.e-yuzawa.gr.jp/ski-print/'
+      : 'https://www.e-yuzawa.gr.jp/ski/';
     document.getElementById('linkServices').textContent = UI.backServices[currentLang];
     document.getElementById('linkServices').href = `https://yukiguni-kankosha.github.io/services/?lang=${currentLang}`;
     document.getElementById('linkTransit').textContent = UI.backTransit[currentLang];
