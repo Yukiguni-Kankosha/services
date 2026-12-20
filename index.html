@@ -516,10 +516,16 @@
 
 <div class="container">
   <header>
-    <a href="https://yukiguni-kankosha.github.io/transit-digitization/" class="nav-back-btn">
-      <span>←</span>
-      <span data-i18n="nav_back">Bus & Train Schedules</span>
-    </a>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+      <a href="https://yukiguni-kankosha.github.io/transit-digitization/" class="nav-back-btn">
+        <span>←</span>
+        <span data-i18n="nav_back">Bus & Train Schedules</span>
+      </a>
+      <a href="./ski/" class="nav-back-btn" id="navSkiBtn">
+        <span>🎿</span>
+        <span data-i18n="nav_ski">Ski Status &amp; Cams</span>
+      </a>
+    </div>
     <select id="langSelect" aria-label="Language selection">
       <option value="en">English</option>
       <option value="jp">日本語</option>
@@ -1296,6 +1302,7 @@
     },
     th_train_time: { en: "Time", jp: "発車時刻", zh_tr: "發車時間", zh_si: "发车时间", ko: "시간" },
     th_train_line: { en: "Line & Bound For", jp: "路線・行先", zh_tr: "路線與目的地", zh_si: "路线与目的地", ko: "노선 및 행선지" },
+    nav_ski: { en: "Ski Status & Cams", jp: "スキー場・カメラ", zh_tr: "滑雪場・即時影像", zh_si: "滑雪场・实时画面", ko: "스키장·카메라" },
     th_train_ski: { en: "Stops", jp: "停車駅", zh_tr: "停靠站", zh_si: "停靠站", ko: "정차" },
     btn_train_pdf: {
       en: "📄 Joetsu & Hokuhoku Railway Guide (PDF)",
@@ -1818,6 +1825,10 @@
     const backBtn = document.querySelector('.nav-back-btn');
     if (backBtn) {
       backBtn.href = `https://yukiguni-kankosha.github.io/transit-digitization/?lang=${lang}`;
+    }
+    const skiBtn = document.getElementById('navSkiBtn');
+    if (skiBtn) {
+      skiBtn.href = `./ski/?lang=${lang}`;
     }
 
     const platinaCultures = { en: 'en', jp: 'ja', zh_tr: 'zh-TW', zh_si: 'zh-TW', ko: 'ko' };
