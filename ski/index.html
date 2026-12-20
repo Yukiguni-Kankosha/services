@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuzawa &amp; Minamiuonuma Ski Resort Status &amp; Cameras</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --indigo: #818cf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.2rem; font-weight: 700; color: var(--accent); line-height: 1.3; }
+    select {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .nav-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .nav-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .nav-chip:hover { border-color: var(--accent); color: var(--accent); }
+    .nav-chip.primary {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+    }
+    .nav-chip.primary:hover {
+      background: rgba(56, 189, 248, 0.24);
+      color: #bae6fd;
+    }
+    .notice-bar {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .notice-bar strong { color: #f8fafc; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--card-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .wx-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .wx-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      display: inline-block;
+    }
+    .wx-dot.live { background: var(--green); }
+    .wx-dot.err { background: var(--amber); }
+    .wx-refresh {
+      background: var(--card-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .wx-refresh:hover { border-color: var(--accent); color: var(--accent); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .resort-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .resort-jp {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .area-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      letter-spacing: 0.01em;
+    }
+    .area-yuzawa { background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.38); }
+    .area-minami { background: rgba(129,140,248,0.16); color: #c7d2fe; border: 1px solid rgba(129,140,248,0.42); }
+    .wx-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      flex-wrap: wrap;
+    }
+    .wx-strip.wx-loading { color: var(--text-muted); }
+    .wx-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+    .wx-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .wx-elev {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .meta-note {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      min-height: 34px;
+    }
+    .override-line {
+      color: #fde68a;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn-row.single { grid-template-columns: 1fr; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.55);
+      text-align: center;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-cam {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #34d399;
+    }
+    .btn-cam:hover { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+    .footer {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+    .footer a { color: var(--accent); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .footer code {
+      background: rgba(15, 23, 42, 0.7);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1 id="pageTitle">Ski Resort Official Status &amp; Live Cameras</h1>
+    <select id="langSelect" aria-label="Language">
+      <option value="en">English</option>
+      <option value="jp">日本語</option>
+      <option value="zh_tr">繁體中文</option>
+      <option value="zh_si">简体中文</option>
+      <option value="ko">한국어</option>
+    </select>
+  </header>
+
+  <div class="nav-row">
+    <a class="nav-chip primary" id="linkTownBoard" href="https://www.e-yuzawa.gr.jp/ski-print/" target="_blank" rel="noopener noreferrer">📋 Yuzawa Town Official Board (JP) ↗</a>
+    <a class="nav-chip" id="linkServices" href="https://yukiguni-kankosha.github.io/services/">← Services Guide</a>
+    <a class="nav-chip" id="linkTransit" href="https://yukiguni-kankosha.github.io/transit-digitization/">🚌 Bus &amp; Shuttle Times</a>
+    <a class="nav-chip" href="https://www.live-cam.pref.niigata.jp/" target="_blank" rel="noopener noreferrer" id="linkNiigataCam">📹 Niigata Area Cams ↗</a>
+  </div>
+
+  <div class="notice-bar" id="noticeBar">
+    <strong>No stale status cache:</strong> For accurate daily openings, lift runs, and snow depth, check the official Yuzawa Town Board (for Yuzawa Town resorts) or each resort’s official page &amp; live camera. Weather strips below are live mid-mountain forecast model values only.
+  </div>
+
+  <div class="toolbar">
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" data-filter="all" id="fltAll">All Resorts</button>
+      <button type="button" class="filter-btn" data-filter="cam" id="fltCam">Has Live Cam</button>
+      <button type="button" class="filter-btn" data-filter="yuzawa" id="fltYuzawa">Yuzawa Town</button>
+      <button type="button" class="filter-btn" data-filter="minami" id="fltMinami">Minamiuonuma</button>
+    </div>
+    <div class="wx-meta">
+      <span class="wx-dot" id="wxDot"></span>
+      <span id="wxStatusText">Loading live weather…</span>
+      <button type="button" class="wx-refresh" id="wxRefreshBtn" title="Refresh weather">↻</button>
+    </div>
+  </div>
+
+  <div class="grid" id="resortGrid"></div>
+
+  <div class="footer" id="footerNote">
+    Official Yuzawa Town summary: <a href="https://www.e-yuzawa.gr.jp/ski-print/" target="_blank" rel="noopener noreferrer">e-yuzawa.gr.jp/ski-print/</a> (<a href="https://www.e-yuzawa.gr.jp/ski/" target="_blank" rel="noopener noreferrer">multilingual view</a>). Minamiuonuma resorts (Ishiuchi Maruyama &amp; Maiko) are maintained on their own official sites because no unified town table exists. Weather estimates by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0). Optional staff-notice hook: set <code>STATUS_SHEET_CSV</code> to a published Google Sheet CSV URL to display temporary front-desk notes without editing HTML.
+  </div>
+</div>
+
+<script>
+  // Optional zero-script override: paste a published Google Sheet CSV URL here to show temporary front-desk notes.
+  // Leave blank for zero-maintenance directory mode (recommended).
+  // Expected columns: Resort_Code, Note_EN, Note_JP, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
+  const STATUS_SHEET_CSV = '';
+  const WX_CACHE_KEY = 'yuzawa_resort_wx_v2';
+  const WX_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
+
+  const UI = {
+    title: {
+      en: 'Ski Resort Official Status & Live Cameras',
+      jp: 'スキー場 公式営業状況＆ライブカメラ一覧',
+      zh_tr: '滑雪場官方營業狀況與即時攝影機',
+      zh_si: '滑雪场官方营业状况与实时摄像头',
+      ko: '스키장 공식 운영 현황 & 라이브 카메라'
+    },
+    townBoard: {
+      en: '📋 Yuzawa Town Official Board (JP) ↗',
+      jp: '📋 湯沢町公式 積雪・営業一覧 ↗',
+      zh_tr: '📋 湯澤町官方積雪與營業一覽 (日文) ↗',
+      zh_si: '📋 汤泽町官方积雪与营业一览 (日文) ↗',
+      ko: '📋 유자와정 공식 적설·운영 현황 (일어) ↗'
+    },
+    backServices: { en: '← Services Guide', jp: '← 駅サービス案内', zh_tr: '← 車站服務指南', zh_si: '← 车站服务指南', ko: '← 역 서비스 안내' },
+    backTransit: { en: '🚌 Bus & Shuttle Times', jp: '🚌 バス・シャトル時刻表', zh_tr: '🚌 巴士・接駁車時刻表', zh_si: '🚌 巴士・接驳车时刻表', ko: '🚌 버스·셔틀 시간표' },
+    niigataCam: { en: '📹 Niigata Area Cams ↗', jp: '📹 新潟県ライブカメラ ↗', zh_tr: '📹 新潟縣即時影像 ↗', zh_si: '📹 新潟县实时画面 ↗', ko: '📹 니가타현 라이브 카메라 ↗' },
+    notice: {
+      en: '<strong>No stale status cache:</strong> For accurate daily openings, lift runs, and snow depth, check the official Yuzawa Town Board (for Yuzawa Town resorts) or each resort’s official page &amp; live camera. Weather strips below are live mid-mountain forecast model values only.',
+      jp: '<strong>最新状況は公式ページへ：</strong>滑走可否・リフト運行・積雪量・観光営業は日々変わります。湯沢町内は「湯沢町公式一覧」、各スキー場や南魚沼エリア（石打丸山・舞子）は各公式サイト・ライブカメラでご確認ください。天気バーは中腹標高の予測モデル値です。',
+      zh_tr: '<strong>不快取舊營業狀態：</strong>當日開放情形、纜車運行與積雪量請以湯澤町官方一覽表或各雪場官網／即時影像為準。下方天氣條僅為中段海拔預報模型值。',
+      zh_si: '<strong>不缓存旧营业状态：</strong>当日开放情况、缆车运行与积雪量请以汤泽町官方一览表或各雪场官网／实时画面为准。下方天气条仅为中段海拔预报模型值。',
+      ko: '<strong>최신 현황은 공식 페이지 확인:</strong> 당일 개장 여부·리프트 운행·적설량은 유자와정 공식 현황판 또는 각 스키장 공식 사이트·라이브 카메라에서 확인하세요. 아래 날씨는 중턱 고도 예보 모델 값입니다.'
+    },
+    fltAll: { en: 'All Resorts', jp: 'すべて', zh_tr: '全部雪場', zh_si: '全部雪场', ko: '전체' },
+    fltCam: { en: 'Has Live Cam', jp: 'ライブカメラあり', zh_tr: '有即時影像', zh_si: '有实时画面', ko: '라이브 카메라 있음' },
+    fltYuzawa: { en: 'Yuzawa Town', jp: '湯沢町', zh_tr: '湯澤町', zh_si: '汤泽町', ko: '유자와정' },
+    fltMinami: { en: 'Minamiuonuma', jp: '南魚沼市', zh_tr: '南魚沼市', zh_si: '南鱼沼市', ko: '미나미우오누마' },
+    areaLabels: {
+      yuzawa: { en: 'Yuzawa Town', jp: '湯沢町', zh_tr: '湯澤町', zh_si: '汤泽町', ko: '유자와정' },
+      minami: { en: 'Minamiuonuma', jp: '南魚沼市', zh_tr: '南魚沼市', zh_si: '南鱼沼市', ko: '미나미우오누마' }
+    },
+    btnStatus: { en: 'Official Status ↗', jp: '公式営業情報 ↗', zh_tr: '官方即時狀況 ↗', zh_si: '官方实时状况 ↗', ko: '공식 운영 현황 ↗' },
+    btnCam: { en: 'Live Camera ↗', jp: 'ライブカメラ ↗', zh_tr: '即時影像 ↗', zh_si: '实时画面 ↗', ko: '라이브 카메라 ↗' },
+    wxLoading: { en: 'Loading live weather…', jp: '天気を取得中…', zh_tr: '載入即時天氣中…', zh_si: '加载实时天气中…', ko: '실시간 날씨 불러오는 중…' },
+    wxUpdated: { en: 'Weather updated', jp: '天気更新', zh_tr: '天氣更新', zh_si: '天气更新', ko: '날씨 업데이트' },
+    wxErr: { en: 'Weather unavailable', jp: '天気取得エラー', zh_tr: '暫無法取得天氣', zh_si: '暂无法获取天气', ko: '날씨 불러오기 실패' },
+    wxTodaySnow: { en: 'today', jp: '本日降雪', zh_tr: '今日降雪', zh_si: '今日降雪', ko: '오늘 적설' }
+  };
+
+  // Evergreen directory: zero hard-coded opening dates or temporary closure states.
+  // Coordinates & approx. mid-mountain elevation (m) are for Open-Meteo model queries only.
+  const RESORTS = [
+    {
+      code: 'YUZAWA_KOGEN',
+      area: 'yuzawa',
+      lat: 36.936, lon: 138.800, elev: 840,
+      names: { en: 'Yuzawa Kogen', jp: '湯沢高原スキー場', zh_tr: '湯澤高原滑雪場', zh_si: '汤泽高原滑雪场', ko: '유자와 고겐 스키장' },
+      statusUrl: 'https://www.yuzawakogen.com/info-today/',
+      camUrl: 'https://www.yuzawakogen.com/live_camera/',
+      notes: {
+        en: 'Walking distance from West Exit. Ropeway sightseeing & slopes — verify daily ops before heading out.',
+        jp: '西口から徒歩圏内。ロープウェイ観光営業・滑走状況は当日の公式情報をご確認ください。',
+        zh_tr: '西口步行可達。纜車觀光與雪道開放情形請以當日官方公告為準。',
+        zh_si: '西口步行可达。缆车观光与雪道开放情况请以当日官方公告为准。',
+        ko: '서쪽 출구 도보 거리. 로프웨이 관광 운행 및 슬로프 현황을 당일 공식 페이지에서 확인하세요.'
+      }
+    },
+    {
+      code: 'ISHIUCHI',
+      area: 'minami',
+      lat: 36.989, lon: 138.804, elev: 600,
+      names: { en: 'Ishiuchi Maruyama', jp: '石打丸山スキー場', zh_tr: '石打丸山滑雪場', zh_si: '石打丸山滑雪场', ko: '이시우치 마루야마' },
+      statusUrl: 'https://ishiuchi.or.jp/winter/',
+      camUrl: 'https://ishiuchi.or.jp/winter/livecamera/',
+      notes: {
+        en: 'Minamiuonuma (not on Yuzawa Town Board). Check official page for Sunrise Express gondola & slope status.',
+        jp: '南魚沼市（湯沢町公式一覧の対象外）。サンライズエクスプレス観光営業・滑走状況は公式サイトでご確認ください。',
+        zh_tr: '位於南魚沼市（不含於湯澤町一覽表）。請至官網確認觀光纜車與雪道開放情形。',
+        zh_si: '位于南鱼沼市（不含于汤泽町一览表）。请至官网确认观光缆车与雪道开放情况。',
+        ko: '미나미우오누마시 소재(유자와정 현황판 제외). 곤돌라 관광 및 슬로프 현황은 공식 사이트에서 확인하세요.'
+      }
+    },
+    {
+      code: 'GALA',
+      area: 'yuzawa',
+      lat: 36.950, lon: 138.799, elev: 800,
+      names: { en: 'GALA Yuzawa', jp: 'GALA湯沢スキー場', zh_tr: 'GALA湯澤滑雪場', zh_si: 'GALA汤泽滑雪场', ko: 'GALA 유자와' },
+      statusUrl: 'https://gala.co.jp/winter/',
+      camUrl: 'https://gala.co.jp/livecam/',
+      notes: {
+        en: 'Direct Shinkansen station access. Check live slope camera and official opening/lift status.',
+        jp: 'ガーラ湯沢駅直結。ライブカメラおよび公式ホームページで営業・運行状況をご確認ください。',
+        zh_tr: '新幹線車站直達。請透過即時影像與官網確認開放與纜車運行狀況。',
+        zh_si: '新干线车站直达。请通过实时画面与官网确认开放与缆车运行状况。',
+        ko: '신칸센 역 직결. 라이브 카메라와 공식 사이트에서 영업 및 리프트 운행 현황을 확인하세요.'
+      }
+    },
+    {
+      code: 'KAGURA',
+      area: 'yuzawa',
+      lat: 36.865, lon: 138.780, elev: 1350,
+      names: { en: 'Kagura / Tashiro', jp: 'かぐらスキー場（みつまた・田代）', zh_tr: '神樂滑雪場（三俣・田代）', zh_si: '神乐滑雪场（三俣・田代）', ko: '카구라 스키장 (미쓰마타·다시로)' },
+      statusUrl: 'https://www.princehotels.co.jp/ski/kagura/winter/coursemap/',
+      camUrl: 'https://www.princehotels.co.jp/ski/kagura/livecamera/',
+      notes: {
+        en: 'Paid Minami Echigo bus from East Exit #1. Verify both Mitsumata & Tashiro stations before boarding.',
+        jp: '東口1番のりば発の有料路線バスでアクセス。みつまた・田代両エリアの営業状況を乗車前にご確認ください。',
+        zh_tr: '從東口1號月台搭付費公車前往。乘車前請確認三俣與田代兩區開放狀況。',
+        zh_si: '从东口1号站台搭付费公交前往。乘车前请确认三俣与田代两区开放状况。',
+        ko: '동쪽 출구 1번 승강장 유료 노선버스 이용. 탑승 전 미쓰마타·다시로 양 구역 현황을 확인하세요.'
+      }
+    },
+    {
+      code: 'NAEBA',
+      area: 'yuzawa',
+      lat: 36.791, lon: 138.785, elev: 1300,
+      names: { en: 'Naeba Ski Resort', jp: '苗場スキー場', zh_tr: '苗場滑雪場', zh_si: '苗场滑雪场', ko: '나에바 스키장' },
+      statusUrl: 'https://www.princehotels.co.jp/ski/naeba/winter/lift/',
+      camUrl: 'https://www.princehotels.co.jp/ski/naeba/livecamera/',
+      notes: {
+        en: 'Paid Minami Echigo bus from East Exit #1. Check gondola, Dragondola & lift status before departing.',
+        jp: '東口1番のりば発の有料路線バスでアクセス。ゴンドラ・ドラゴンドラ・リフト運行状況をご確認ください。',
+        zh_tr: '從東口1號月台搭付費公車前往。出發前請確認廂型纜車、龍纜車與吊椅運行狀況。',
+        zh_si: '从东口1号站台搭付费公交前往。出发前请确认厢型缆车、龙缆车与吊椅运行状况。',
+        ko: '동쪽 출구 1번 승강장 유료 노선버스 이용. 출발 전 곤돌라·드래곤돌라·리프트 운행을 확인하세요.'
+      }
+    },
+    {
+      code: 'KANDATSU',
+      area: 'yuzawa',
+      lat: 36.905, lon: 138.818, elev: 730,
+      names: { en: 'Kandatsu Snow Resort', jp: '神立スノーリゾート', zh_tr: '神立滑雪度假村', zh_si: '神立滑雪度假村', ko: '간다쓰 스노 리조트' },
+      statusUrl: 'https://www.kandatsu.com/course-guide/',
+      camUrl: 'https://www.kandatsu.com/live-skislope/',
+      notes: {
+        en: 'Free shuttle from East Exit #5. Popular for night skiing when open — check live slope cam.',
+        jp: '東口5番のりば発の無料シャトルバスあり。滑走可否・ナイター有無は公式情報・ライブカメラでご確認ください。',
+        zh_tr: '東口5號月台有免費接駁車。開放與夜滑情形請查看官網及即時影像。',
+        zh_si: '东口5号站台有免费接驳车。开放与夜滑情况请查看官网及实时画面。',
+        ko: '동쪽 출구 5번 승강장 무료 셔틀 운행. 슬로프 및 야간 스키 여부는 라이브 카메라로 확인하세요.'
+      }
+    },
+    {
+      code: 'NASPA',
+      area: 'yuzawa',
+      lat: 36.929, lon: 138.804, elev: 560,
+      names: { en: 'NASPA Ski Garden', jp: 'NASPAスキーガーデン', zh_tr: 'NASPA 滑雪花園', zh_si: 'NASPA 滑雪花园', ko: 'NASPA 스키 가든' },
+      statusUrl: 'https://www.naspa.co.jp/ski/',
+      camUrl: '',
+      notes: {
+        en: 'Skiers only (no snowboards). Free shuttle from West Exit when operating.',
+        jp: 'スキー専用ゲレンデ（スノーボード不可）。運行時は西口から無料シャトルバスあり。',
+        zh_tr: '僅限雙板滑雪（不可單板）。營業期間西口提供免費接駁車。',
+        zh_si: '仅限双板滑雪（不可单板）。营业期间西口提供免费接驳车。',
+        ko: '스키 전용 슬로프 (스노보드 불가). 운영 시 서쪽 출구에서 무료 셔틀 운행.'
+      }
+    },
+    {
+      code: 'MAIKO',
+      area: 'minami',
+      lat: 37.008, lon: 138.836, elev: 600,
+      names: { en: 'Maiko Snow Resort', jp: '舞子スノーリゾート', zh_tr: '舞子滑雪度假村', zh_si: '舞子滑雪度假村', ko: '마이코 스노 리조트' },
+      statusUrl: 'https://www.maiko-resort.com/winter/gelande.html',
+      camUrl: '',
+      notes: {
+        en: 'Minamiuonuma (not on Yuzawa Town Board). Official slope guide shows temp, snow depth, wind & lift status.',
+        jp: '南魚沼市（湯沢町公式一覧の対象外）。公式ゲレンデガイドで気温・積雪量・風速・リフト運行状況を確認できます。',
+        zh_tr: '位於南魚沼市（不含於湯澤町一覽表）。可於官網查詢氣溫、積雪、風速與纜車狀況。',
+        zh_si: '位于南鱼沼市（不含于汤泽町一览表）。可在官网查询气温、积雪、风速与缆车状况。',
+        ko: '미나미우오누마시 소재(유자와정 현황판 제외). 공식 가이드에서 기온·적설·풍속·리프트 현황을 확인하세요.'
+      }
+    },
+    {
+      code: 'IWAPPARA',
+      area: 'yuzawa',
+      lat: 36.924, lon: 138.840, elev: 690,
+      names: { en: 'Iwappara Ski Resort', jp: '岩原スキー場', zh_tr: '岩原滑雪場', zh_si: '岩原滑雪场', ko: '이와하라 스키장' },
+      statusUrl: 'https://iwa-ppara.com/gelande/',
+      camUrl: 'https://www.youtube.com/@iwapparachannel/live',
+      notes: {
+        en: 'Wide beginner-friendly slopes with an official YouTube live stream channel.',
+        jp: '初心者にも人気のワイドバーン。公式YouTubeライブカメラで現地映像を確認できます。',
+        zh_tr: '適合初學者的寬闊雪道，提供官方 YouTube 即時影像。',
+        zh_si: '适合初学者的宽阔雪道，提供官方 YouTube 实时画面。',
+        ko: '초보자에게 인기 있는 넓은 슬로프와 공식 YouTube 라이브 스트리밍 제공.'
+      }
+    },
+    {
+      code: 'NAKAZATO',
+      area: 'yuzawa',
+      lat: 36.885, lon: 138.845, elev: 580,
+      names: { en: 'Yuzawa Nakazato', jp: '湯沢中里スノーリゾート', zh_tr: '湯澤中里滑雪場', zh_si: '汤泽中里滑雪场', ko: '유자와 나카사토' },
+      statusUrl: 'https://www.yuzawa-nakazato.com/',
+      camUrl: '',
+      notes: {
+        en: 'Family-friendly slopes right outside Echigo-Nakazato Station on the JR Joetsu Line.',
+        jp: 'JR上越線・越後中里駅直結のファミリー向けゲレンデ。',
+        zh_tr: 'JR上越線越後中里站直達，適合親子同遊。',
+        zh_si: 'JR上越线越后中里站直达，适合亲子同游。',
+        ko: 'JR 조에쓰선 에치고나카자토역 직결 가족 친화형 스키장.'
+      }
+    },
+    {
+      code: 'YUZAWA_PARK',
+      area: 'yuzawa',
+      lat: 36.893, lon: 138.826, elev: 545,
+      names: { en: 'Yuzawa Park Ski Resort', jp: '湯沢パークスキー場', zh_tr: '湯澤公園滑雪場', zh_si: '汤泽公园滑雪场', ko: '유자와 파크 스키장' },
+      statusUrl: 'https://www.park-resort.com/ski/course/',
+      camUrl: '',
+      notes: {
+        en: 'Compact resort with kids park & terrain park. Check official course page or Yuzawa Town Board.',
+        jp: 'キッズパーク・パークアイテム充実のコンパクトゲレンデ。公式または湯沢町一覧でご確認ください。',
+        zh_tr: '設有兒童雪地樂園與地形公園的中小型雪場，請查看官網或湯澤町一覽表。',
+        zh_si: '设有儿童雪地乐园与地形公园的中小型雪场，请查看官网或汤泽町一览表。',
+        ko: '키즈파크와 지형 파크가 있는 아담한 스키장. 공식 페이지 또는 유자와정 현황판에서 확인하세요.'
+      }
+    },
+    {
+      code: 'SNOWWOOD',
+      area: 'yuzawa',
+      lat: 36.889, lon: 138.836, elev: 580,
+      names: { en: 'Nakazato Snow Wood', jp: '中里スノーウッドスキー場', zh_tr: '中里 Snow Wood 滑雪場', zh_si: '中里 Snow Wood 滑雪场', ko: '나카자토 스노우드' },
+      statusUrl: 'https://www.angel-g.co.jp/snowinformation/ski_guide/',
+      camUrl: '',
+      notes: {
+        en: 'Slope directly in front of Hotel Angel Grandia. Check hotel ski guide or Yuzawa Town Board.',
+        jp: 'エンゼルグランディア越後中里の目の前。ホテル公式ガイドまたは湯沢町一覧でご確認ください。',
+        zh_tr: '位於 Angel Grandia 飯店正前方，請查看飯店滑雪指南或湯澤町一覽表。',
+        zh_si: '位于 Angel Grandia 饭店正前方，请查看饭店滑雪指南或汤泽町一览表。',
+        ko: '엔젤 그란디아 호텔 바로 앞 슬로프. 호텔 스키 가이드 또는 유자와정 현황판에서 확인하세요.'
+      }
+    },
+    {
+      code: 'IPPONSUGI',
+      area: 'yuzawa',
+      lat: 36.939, lon: 138.805, elev: 390,
+      names: { en: 'Ipponsugi Snow Park', jp: '一本杉スノーパーク', zh_tr: '一本杉雪地樂園', zh_si: '一本杉雪地乐园', ko: '잇폰스기 스노파크' },
+      statusUrl: 'https://www.ipponsugi.net/',
+      camUrl: '',
+      notes: {
+        en: 'Gentle snow-play & beginner slope near central Yuzawa town. Check official site for opening.',
+        jp: '温泉街近くの緩斜面・雪遊び向けパーク。営業状況は公式サイトまたは湯沢町一覧でご確認ください。',
+        zh_tr: '位於溫泉街附近的緩坡與雪地遊樂場，開放狀況請確認官網或湯澤町一覽表。',
+        zh_si: '位于温泉街附近的缓坡与雪地游乐场，开放状况请确认官网或汤泽町一览表。',
+        ko: '온천가 인근의 완만한 눈놀이·초급 슬로프. 운영 여부는 공식 사이트나 유자와정 현황판을 확인하세요.'
+      }
+    }
+  ];
+
+  function decodeWmo(code, lang) {
+    const map = {
+      clear:   { icon: '☀️', en: 'Clear', jp: '晴', zh_tr: '晴', zh_si: '晴', ko: '맑음' },
+      partly:  { icon: '🌤️', en: 'Partly cloudy', jp: '晴時々曇', zh_tr: '多雲時晴', zh_si: '多云转晴', ko: '구름 조금' },
+      cloudy:  { icon: '☁️', en: 'Cloudy', jp: '曇', zh_tr: '陰', zh_si: '阴', ko: '흐림' },
+      fog:     { icon: '🌫️', en: 'Fog', jp: '霧', zh_tr: '霧', zh_si: '雾', ko: '안개' },
+      drizzle: { icon: '🌦️', en: 'Drizzle', jp: '小雨', zh_tr: '毛毛雨', zh_si: '毛毛雨', ko: '이슬비' },
+      rain:    { icon: '🌧️', en: 'Rain', jp: '雨', zh_tr: '雨', zh_si: '雨', ko: '비' },
+      snow:    { icon: '🌨️', en: 'Snow', jp: '雪', zh_tr: '雪', zh_si: '雪', ko: '눈' },
+      hvySnow: { icon: '❄️', en: 'Heavy snow', jp: '大雪', zh_tr: '大雪', zh_si: '大雪', ko: '폭설' },
+      storm:   { icon: '⛈️', en: 'Thunderstorm', jp: '雷雨', zh_tr: '雷雨', zh_si: '雷雨', ko: '뇌우' }
+    };
+    let key = 'cloudy';
+    if (code === 0) key = 'clear';
+    else if (code === 1 || code === 2) key = 'partly';
+    else if (code === 3) key = 'cloudy';
+    else if (code === 45 || code === 48) key = 'fog';
+    else if (code >= 51 && code <= 57) key = 'drizzle';
+    else if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) key = 'rain';
+    else if (code === 75 || code === 86) key = 'hvySnow';
+    else if ((code >= 71 && code <= 77) || code === 85) key = 'snow';
+    else if (code >= 95) key = 'storm';
+    return { icon: map[key].icon, text: map[key][lang] || map[key].en };
+  }
+
+  let currentLang = new URLSearchParams(location.search).get('lang') || 'en';
+  if (!['en','jp','zh_tr','zh_si','ko'].includes(currentLang)) currentLang = 'en';
+  let currentFilter = 'all';
+  let wxState = 'loading'; // loading | ok | err
+  let wxUpdatedTime = '';
+  let wxByCode = {};
+
+  function updateWxStatusBar() {
+    const dot = document.getElementById('wxDot');
+    const txt = document.getElementById('wxStatusText');
+    dot.className = 'wx-dot';
+    if (wxState === 'ok') {
+      dot.classList.add('live');
+      txt.textContent = `${UI.wxUpdated[currentLang]} ${wxUpdatedTime} JST`;
+    } else if (wxState === 'err') {
+      dot.classList.add('err');
+      txt.textContent = UI.wxErr[currentLang];
+    } else {
+      txt.textContent = UI.wxLoading[currentLang];
+    }
+  }
+
+  function applyUI() {
+    document.getElementById('pageTitle').textContent = UI.title[currentLang];
+    document.getElementById('linkTownBoard').textContent = UI.townBoard[currentLang];
+    document.getElementById('linkServices').textContent = UI.backServices[currentLang];
+    document.getElementById('linkServices').href = `https://yukiguni-kankosha.github.io/services/?lang=${currentLang}`;
+    document.getElementById('linkTransit').textContent = UI.backTransit[currentLang];
+    document.getElementById('linkTransit').href = `https://yukiguni-kankosha.github.io/transit-digitization/?lang=${currentLang}`;
+    document.getElementById('linkNiigataCam').textContent = UI.niigataCam[currentLang];
+    document.getElementById('noticeBar').innerHTML = UI.notice[currentLang];
+    document.getElementById('fltAll').textContent = `${UI.fltAll[currentLang]} (${RESORTS.length})`;
+    document.getElementById('fltCam').textContent = UI.fltCam[currentLang];
+    document.getElementById('fltYuzawa').textContent = UI.fltYuzawa[currentLang];
+    document.getElementById('fltMinami').textContent = UI.fltMinami[currentLang];
+    updateWxStatusBar();
+    renderGrid();
+  }
+
+  function renderWxStrip(r) {
+    const wx = wxByCode[r.code];
+    if (wxState === 'loading') {
+      return `<div class="wx-strip wx-loading"><span>⏳ ${UI.wxLoading[currentLang]}</span><span class="wx-elev">~${r.elev}m</span></div>`;
+    }
+    if (!wx) {
+      return `<div class="wx-strip wx-loading"><span>— ${UI.wxErr[currentLang]}</span><span class="wx-elev">~${r.elev}m</span></div>`;
+    }
+    const wmo = decodeWmo(wx.code, currentLang);
+    const temp = `${wx.temp.toFixed(1)}°C`;
+    const wind = `💨 ${wx.wind.toFixed(1)} m/s`;
+    const snowPart = wx.snowToday > 0 ? `<span>❄️ ${wx.snowToday.toFixed(1)} cm ${UI.wxTodaySnow[currentLang]}</span>` : '';
+    return `
+      <div class="wx-strip">
+        <span class="wx-main">${wmo.icon} ${wmo.text} · ${temp}</span>
+        <span class="wx-stats">
+          <span>${wind}</span>
+          ${snowPart}
+          <span class="wx-elev">~${r.elev}m</span>
+        </span>
+      </div>
+    `;
+  }
+
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, s => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[s]));
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('resortGrid');
+    const items = RESORTS.filter(r => {
+      if (currentFilter === 'cam') return Boolean(r.camUrl);
+      if (currentFilter === 'yuzawa') return r.area === 'yuzawa';
+      if (currentFilter === 'minami') return r.area === 'minami';
+      return true;
+    });
+    grid.innerHTML = items.map(r => {
+      const name = r.names[currentLang] || r.names.en;
+      const showJp = currentLang !== 'jp';
+      const areaCls = r.area === 'minami' ? 'area-minami' : 'area-yuzawa';
+      const areaLabel = UI.areaLabels[r.area][currentLang];
+      const baseNote = r.notes[currentLang] || r.notes.en;
+      const overrideNote = r.overrideNotes && (r.overrideNotes[currentLang] || r.overrideNotes.en);
+      const overrideHeader = (r.snow || overrideNote)
+        ? `<div class="override-line">${r.snow ? `❄️ ${escapeHtml(r.snow)}` : ''}${r.updated ? ` · ${escapeHtml(r.updated)}` : ''}${overrideNote ? ` ${escapeHtml(overrideNote)}` : ''}</div>`
+        : '';
+      return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="resort-name">${escapeHtml(name)}</div>
+              ${showJp ? `<div class="resort-jp">${escapeHtml(r.names.jp)}</div>` : ''}
+            </div>
+            <span class="area-pill ${areaCls}">${escapeHtml(areaLabel)}</span>
+          </div>
+          ${renderWxStrip(r)}
+          <div class="meta-note">${overrideHeader}${escapeHtml(baseNote)}</div>
+          <div class="btn-row ${r.camUrl ? '' : 'single'}">
+            <a class="btn" href="${r.statusUrl}" target="_blank" rel="noopener noreferrer">${UI.btnStatus[currentLang]}</a>
+            ${r.camUrl ? `<a class="btn btn-cam" href="${r.camUrl}" target="_blank" rel="noopener noreferrer">${UI.btnCam[currentLang]}</a>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function applyWeatherPayload(data, tsMs) {
+    const arr = Array.isArray(data) ? data : [data];
+    const next = {};
+    RESORTS.forEach((r, i) => {
+      const item = arr[i];
+      if (!item || !item.current) return;
+      next[r.code] = {
+        temp: Number(item.current.temperature_2m ?? 0),
+        wind: Number(item.current.wind_speed_10m ?? 0),
+        code: Number(item.current.weather_code ?? 3),
+        snowToday: Number(item.daily && item.daily.snowfall_sum ? item.daily.snowfall_sum[0] : 0)
+      };
+    });
+    if (Object.keys(next).length === 0) throw new Error('Empty weather response');
+    wxByCode = next;
+    wxState = 'ok';
+    const d = new Date(tsMs);
+    wxUpdatedTime = d.toLocaleTimeString('ja-JP', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Tokyo' });
+    updateWxStatusBar();
+    renderGrid();
+  }
+
+  async function fetchLiveWeather(force = false) {
+    if (!force) {
+      try {
+        const cached = JSON.parse(sessionStorage.getItem(WX_CACHE_KEY) || 'null');
+        if (cached && cached.ts && (Date.now() - cached.ts) < WX_CACHE_TTL_MS && cached.data) {
+          applyWeatherPayload(cached.data, cached.ts);
+          return;
+        }
+      } catch (_) {}
+    }
+
+    wxState = 'loading';
+    updateWxStatusBar();
+    renderGrid();
+
+    const lats = RESORTS.map(r => r.lat).join(',');
+    const lons = RESORTS.map(r => r.lon).join(',');
+    const elevs = RESORTS.map(r => r.elev).join(',');
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&elevation=${elevs}&current=temperature_2m,weather_code,wind_speed_10m,snowfall&daily=snowfall_sum&wind_speed_unit=ms&timezone=Asia%2FTokyo&forecast_days=1`;
+
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (json && json.error) throw new Error(json.reason || 'API error');
+      const now = Date.now();
+      try { sessionStorage.setItem(WX_CACHE_KEY, JSON.stringify({ ts: now, data: json })); } catch (_) {}
+      applyWeatherPayload(json, now);
+    } catch (_) {
+      wxState = 'err';
+      updateWxStatusBar();
+      renderGrid();
+    }
+  }
+
+  document.getElementById('langSelect').value = currentLang;
+  document.getElementById('langSelect').addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    applyUI();
+  });
+  document.getElementById('wxRefreshBtn').addEventListener('click', () => fetchLiveWeather(true));
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.getAttribute('data-filter');
+      renderGrid();
+    });
+  });
+
+  // Optional live Google Sheet CSV override (no scripts needed; leave STATUS_SHEET_CSV blank to disable)
+  if (STATUS_SHEET_CSV) {
+    fetch(STATUS_SHEET_CSV).then(r => r.text()).then(csv => {
+      const lines = csv.trim().split(/\r?\n/).slice(1);
+      lines.forEach(line => {
+        const cols = line.split(',').map(s => s.replace(/^"|"$/g, '').trim());
+        const target = RESORTS.find(x => x.code === cols[0]);
+        if (!target) return;
+        target.overrideNotes = {
+          en: cols[1] || '', jp: cols[2] || '', zh_tr: cols[3] || '', zh_si: cols[4] || '', ko: cols[5] || ''
+        };
+        if (cols[6]) target.snow = cols[6];
+        if (cols[7]) target.updated = cols[7];
+      });
+      renderGrid();
+    }).catch(() => {});
+  }
+
+  applyUI();
+  fetchLiveWeather(false);
+</script>
+</body>
+</html>
