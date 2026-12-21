@@ -258,6 +258,63 @@
       color: #34d399;
     }
     .btn-cam:hover { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+    details.fw-panel {
+      margin-top: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    details.fw-panel summary {
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    details.fw-panel summary::-webkit-details-marker { display: none; }
+    details.fw-panel summary::after {
+      content: '▾';
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: transform 0.2s ease;
+    }
+    details.fw-panel[open] summary::after { transform: rotate(180deg); }
+    .fw-body {
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .fw-note {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin: 10px 0 8px;
+      line-height: 1.45;
+    }
+    .fw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .fw-table th, .fw-table td {
+      text-align: left;
+      padding: 7px 6px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      vertical-align: top;
+    }
+    .fw-table th {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .fw-table tr:last-child td { border-bottom: none; }
+    .fw-date { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 600; color: #e2e8f0; }
+    .fw-time { white-space: nowrap; font-variant-numeric: tabular-nums; color: #fde68a; }
     .footer {
       margin-top: 18px;
       padding-top: 12px;
@@ -316,6 +373,23 @@
 
   <div class="grid" id="resortGrid"></div>
 
+  <details class="fw-panel" id="fwPanel">
+    <summary id="fwTitle">🎆 2027 Winter Fireworks Schedule (Yuzawa)</summary>
+    <div class="fw-body">
+      <div class="fw-note" id="fwNote">Planned dates &amp; start times from the Yuzawa DMO winter schedule. May be postponed or canceled depending on weather — check each resort’s official page for confirmation.</div>
+      <table class="fw-table">
+        <thead>
+          <tr>
+            <th id="fwThDate">Date</th>
+            <th id="fwThTime">Time</th>
+            <th id="fwThResort">Resort</th>
+          </tr>
+        </thead>
+        <tbody id="fwBody"></tbody>
+      </table>
+    </div>
+  </details>
+
   <div class="footer" id="footerNote">
     Official Yuzawa Town summary: <a href="https://www.e-yuzawa.gr.jp/ski-print/" target="_blank" rel="noopener noreferrer">e-yuzawa.gr.jp/ski-print/</a> (<a href="https://www.e-yuzawa.gr.jp/ski/" target="_blank" rel="noopener noreferrer">multilingual view</a>). All 7 Minamiuonuma resorts link to their own official sites because no unified municipal live table exists. Weather estimates by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0). Optional staff-notice hook: set <code>STATUS_SHEET_CSV</code> to a published Google Sheet CSV URL to display temporary front-desk notes without editing HTML.
   </div>
@@ -323,9 +397,9 @@
 
 <script>
   // Optional zero-script override: paste your published Google Sheet CSV URL below to enable sudden front-desk alerts.
-  // Alerts & status pills auto-expire after STATUS_TTL_HOURS (default: 48h) so forgotten entries never stay stale.
+  // open, sight & delayed stay visible until cleared; closed (and note-only rows) auto-expire after STATUS_TTL_HOURS (default: 48h).
   // Expected columns: Resort_Code, Resort_JP, Status (open|sight|delayed|closed), Note_JP, Note_EN, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
-  const STATUS_SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRHAXjST96IPvzjIYK4zC0O2kUDWTikbhycAeeRzofpyzzrliwiThjGNrsfiWBogrbe6mOk2U-tlJqd/pub?gid=0&single=true&output=csv';
+  const STATUS_SHEET_CSV = '';
   const STATUS_TTL_HOURS = 48;
   const WX_CACHE_KEY = 'yuzawa_resort_wx_v2';
   const WX_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -363,6 +437,23 @@
       yuzawa: { en: 'Yuzawa Town', jp: '湯沢町', zh_tr: '湯澤町', zh_si: '汤泽町', ko: '유자와정' },
       minami: { en: 'Minamiuonuma', jp: '南魚沼市', zh_tr: '南魚沼市', zh_si: '南鱼沼市', ko: '미나미우오누마' }
     },
+    fwTitle: {
+      en: '🎆 2027 Winter Fireworks Schedule (Yuzawa)',
+      jp: '🎆 湯沢冬花火 2027 全体スケジュール',
+      zh_tr: '🎆 湯澤冬季煙火 2027 總時刻表',
+      zh_si: '🎆 汤泽冬季烟花 2027 总时刻表',
+      ko: '🎆 유자와 겨울 불꽃축제 2027 일정'
+    },
+    fwNote: {
+      en: 'Planned dates & start times from the Yuzawa DMO winter schedule. May change or be canceled due to weather — verify with each resort.',
+      jp: '湯沢DMO公開の予定スケジュールです。天候により変更・中止となる場合があります。詳細は各スキー場へお問合せください。',
+      zh_tr: '此為湯澤 DMO 公告之預定時程，可能因天候變更或取消，詳情請洽各滑雪場。',
+      zh_si: '此为汤泽 DMO 公告之预定日程，可能因天气变更或取消，详情请洽各滑雪场。',
+      ko: '유자와 DMO 공개 예정 일정입니다. 날씨에 따라 변경·취소될 수 있으니 각 스키장에 확인하세요.'
+    },
+    fwThDate: { en: 'Date', jp: '実施日（予定）', zh_tr: '日期', zh_si: '日期', ko: '날짜' },
+    fwThTime: { en: 'Time', jp: '打上げ時間', zh_tr: '施放時間', zh_si: '燃放时间', ko: '시간' },
+    fwThResort: { en: 'Resort', jp: 'スキー場', zh_tr: '滑雪場', zh_si: '滑雪场', ko: '스키장' },
     statusLabels: {
       open:    { en: 'Open', jp: '営業中', zh_tr: '營業中', zh_si: '营业中', ko: '영업 중' },
       sight:   { en: 'Sightseeing', jp: '観光営業', zh_tr: '觀光營業', zh_si: '观光营业', ko: '관광 운행' },
@@ -652,6 +743,61 @@
     }
   ];
 
+  // Verified from Yuzawa DMO printed notice: 2027 冬花火 全体スケジュール
+  const FIREWORKS = [
+    { date: { en: 'Dec 31, 2026 (Thu)', jp: '12月31日 (木)', zh_tr: '12月31日 (四)', zh_si: '12月31日 (四)', ko: '12월 31일 (목)' },
+      time: { en: '22:00–', jp: '22:00〜', zh_tr: '22:00起', zh_si: '22:00起', ko: '22:00~' },
+      resort: { en: 'NASPA Ski Garden', jp: 'NASPAスキーガーデン', zh_tr: 'NASPA 滑雪花園', zh_si: 'NASPA 滑雪花园', ko: 'NASPA 스키 가든' } },
+    { date: { en: 'Jan 1, 2027 (Fri)', jp: '1月1日 (金)', zh_tr: '1月1日 (五)', zh_si: '1月1日 (五)', ko: '1월 1일 (금)' },
+      time: { en: '17:00–', jp: '17:00〜', zh_tr: '17:00起', zh_si: '17:00起', ko: '17:00~' },
+      resort: { en: 'Yuzawa Nakazato', jp: '湯沢中里スノーリゾート', zh_tr: '湯澤中里滑雪場', zh_si: '汤泽中里滑雪场', ko: '유자와 나카사토' } },
+    { date: { en: 'Jan 1, 2027 (Fri)', jp: '1月1日 (金)', zh_tr: '1月1日 (五)', zh_si: '1月1日 (五)', ko: '1월 1일 (금)' },
+      time: { en: '19:00–', jp: '19:00〜', zh_tr: '19:00起', zh_si: '19:00起', ko: '19:00~' },
+      resort: { en: 'Nakazato Snow Wood', jp: '中里スノーウッドスキー場', zh_tr: '中里 Snow Wood 滑雪場', zh_si: '中里 Snow Wood 滑雪场', ko: '나카자토 스노우드' } },
+    { date: { en: 'Jan 10, 2027 (Sun)', jp: '1月10日 (日)', zh_tr: '1月10日 (日)', zh_si: '1月10日 (日)', ko: '1월 10일 (일)' },
+      time: { en: '19:00–', jp: '19:00〜', zh_tr: '19:00起', zh_si: '19:00起', ko: '19:00~' },
+      resort: { en: 'Yuzawa Park Ski Resort', jp: '湯沢パークスキー場', zh_tr: '湯澤公園滑雪場', zh_si: '汤泽公园滑雪场', ko: '유자와 파크 스키장' } },
+    { date: { en: 'Jan 23, 2027 (Sat)', jp: '1月23日 (土)', zh_tr: '1月23日 (六)', zh_si: '1月23日 (六)', ko: '1월 23일 (토)' },
+      time: { en: '17:45–', jp: '17:45〜', zh_tr: '17:45起', zh_si: '17:45起', ko: '17:45~' },
+      resort: { en: 'GALA Yuzawa', jp: 'GALA湯沢スキー場', zh_tr: 'GALA湯澤滑雪場', zh_si: 'GALA汤泽滑雪场', ko: 'GALA 유자와' } },
+    { date: { en: 'Feb 13, 2027 (Sat)', jp: '2月13日 (土)', zh_tr: '2月13日 (六)', zh_si: '2月13日 (六)', ko: '2월 13일 (토)' },
+      time: { en: '19:00–', jp: '19:00〜', zh_tr: '19:00起', zh_si: '19:00起', ko: '19:00~' },
+      resort: { en: 'Iwappara Ski Resort', jp: '岩原スキー場', zh_tr: '岩原滑雪場', zh_si: '岩原滑雪场', ko: '이와하라 스키장' } },
+    { date: { en: 'Feb 13, 2027 (Sat)', jp: '2月13日 (土)', zh_tr: '2月13日 (六)', zh_si: '2月13日 (六)', ko: '2월 13일 (토)' },
+      time: { en: '20:00–', jp: '20:00〜', zh_tr: '20:00起', zh_si: '20:00起', ko: '20:00~' },
+      resort: { en: 'Kandatsu Snow Resort', jp: '神立スノーリゾート', zh_tr: '神立滑雪度假村', zh_si: '神立滑雪度假村', ko: '간다쓰 스노 리조트' } },
+    { date: { en: 'Feb 27, 2027 (Sat)', jp: '2月27日 (土)', zh_tr: '2月27日 (六)', zh_si: '2月27日 (六)', ko: '2월 27일 (토)' },
+      time: { en: '19:30–20:00 (TBD)', jp: '19:30〜20:00 (予定)', zh_tr: '19:30–20:00 (預定)', zh_si: '19:30–20:00 (预定)', ko: '19:30–20:00 (예정)' },
+      resort: { en: 'Yuzawa Kogen', jp: '湯沢高原スキー場', zh_tr: '湯澤高原滑雪場', zh_si: '汤泽高原滑雪场', ko: '유자와 고겐 스키장' } },
+    { date: { en: 'Feb 27, 2027 (Sat)', jp: '2月27日 (土)', zh_tr: '2月27日 (六)', zh_si: '2月27日 (六)', ko: '2월 27일 (토)' },
+      time: { en: '20:00–', jp: '20:00〜', zh_tr: '20:00起', zh_si: '20:00起', ko: '20:00~' },
+      resort: { en: 'Kagura (Mitsumata)', jp: 'かぐらスキー場（みつまた）', zh_tr: '神樂滑雪場（三俣）', zh_si: '神乐滑雪场（三俣）', ko: '카구라 (미쓰마타)' } },
+    { date: { en: 'Mar 13, 2027 (Sat)', jp: '3月13日 (土)', zh_tr: '3月13日 (六)', zh_si: '3月13日 (六)', ko: '3월 13일 (토)' },
+      time: { en: '20:00–', jp: '20:00〜', zh_tr: '20:00起', zh_si: '20:00起', ko: '20:00~' },
+      resort: { en: 'Kagura (Tashiro)', jp: 'かぐらスキー場（田代）', zh_tr: '神樂滑雪場（田代）', zh_si: '神乐滑雪场（田代）', ko: '카구라 (다시로)' } },
+    { date: { en: 'Mar 13, 2027 (Sat)', jp: '3月13日 (土)', zh_tr: '3月13日 (六)', zh_si: '3月13日 (六)', ko: '3월 13일 (토)' },
+      time: { en: '20:00–', jp: '20:00〜', zh_tr: '20:00起', zh_si: '20:00起', ko: '20:00~' },
+      resort: { en: 'Ipponsugi Snow Park', jp: '一本杉スノーパーク', zh_tr: '一本杉雪地樂園', zh_si: '一本杉雪地乐园', ko: '잇폰스기 스노파크' } },
+    { date: { en: 'Mar 13, 2027 (Sat)', jp: '3月13日 (土)', zh_tr: '3月13日 (六)', zh_si: '3月13日 (六)', ko: '3월 13일 (토)' },
+      time: { en: '20:15–', jp: '20:15〜', zh_tr: '20:15起', zh_si: '20:15起', ko: '20:15~' },
+      resort: { en: 'Naeba Ski Resort', jp: '苗場スキー場', zh_tr: '苗場滑雪場', zh_si: '苗场滑雪场', ko: '나에바 스키장' } }
+  ];
+
+  function renderFireworks() {
+    document.getElementById('fwTitle').textContent = UI.fwTitle[currentLang];
+    document.getElementById('fwNote').textContent = UI.fwNote[currentLang];
+    document.getElementById('fwThDate').textContent = UI.fwThDate[currentLang];
+    document.getElementById('fwThTime').textContent = UI.fwThTime[currentLang];
+    document.getElementById('fwThResort').textContent = UI.fwThResort[currentLang];
+    document.getElementById('fwBody').innerHTML = FIREWORKS.map(ev => `
+      <tr>
+        <td class="fw-date">${escapeHtml(ev.date[currentLang] || ev.date.en)}</td>
+        <td class="fw-time">${escapeHtml(ev.time[currentLang] || ev.time.en)}</td>
+        <td>${escapeHtml(ev.resort[currentLang] || ev.resort.en)}</td>
+      </tr>
+    `).join('');
+  }
+
   function decodeWmo(code, lang) {
     const map = {
       clear:   { icon: '☀️', en: 'Clear', jp: '晴', zh_tr: '晴', zh_si: '晴', ko: '맑음' },
@@ -732,6 +878,7 @@
     document.getElementById('fltMinami').textContent = UI.fltMinami[currentLang];
     updateWxStatusBar();
     renderGrid();
+    renderFireworks();
   }
 
   function renderWxStrip(r) {
@@ -930,9 +1077,16 @@
         if (!target) return;
         const statusRaw = (cols[2] || '').toLowerCase().trim();
         const updatedRaw = (cols[9] || '').trim();
-        if (!isFreshTimestamp(updatedRaw)) return; // Auto-expire stale rows back to safe defaults
-        if (['open', 'sight', 'delayed', 'closed'].includes(statusRaw)) {
+        const isPersistent = statusRaw === 'open' || statusRaw === 'sight' || statusRaw === 'delayed';
+        const isTemporary = statusRaw === 'closed';
+        const isFresh = isFreshTimestamp(updatedRaw);
+        // open / sight / delayed stay visible until cleared; closed auto-expires after STATUS_TTL_HOURS
+        if (isPersistent || (isTemporary && isFresh)) {
           target.liveStatus = statusRaw;
+        } else if (isTemporary && !isFresh) {
+          return; // Expired sudden alert falls back cleanly to neutral area tag
+        } else if (!isFresh) {
+          return; // Note-only row without open/sight/delayed status also expires after STATUS_TTL_HOURS
         }
         const notes = {
           jp: cols[3] || '',
@@ -943,7 +1097,7 @@
         };
         if (Object.values(notes).some(Boolean)) target.overrideNotes = notes;
         if (cols[8]) target.snow = cols[8];
-        target.updated = updatedRaw;
+        if (updatedRaw) target.updated = updatedRaw;
       });
       renderGrid();
     }).catch(() => {});
