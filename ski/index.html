@@ -399,7 +399,7 @@
   // Optional zero-script override: paste your published Google Sheet CSV URL below to enable sudden front-desk alerts.
   // open, sight & delayed stay visible until cleared; closed (and note-only rows) auto-expire after STATUS_TTL_HOURS (default: 48h).
   // Expected columns: Resort_Code, Resort_JP, Status (open|sight|delayed|closed), Note_JP, Note_EN, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
-  const STATUS_SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRHAXjST96IPvzjIYK4zC0O2kUDWTikbhycAeeRzofpyzzrliwiThjGNrsfiWBogrbe6mOk2U-tlJqd/pub?gid=0&single=true&output=csv';
+  const STATUS_SHEET_CSV = '';
   const STATUS_TTL_HOURS = 48;
   const WX_CACHE_KEY = 'yuzawa_resort_wx_v2';
   const WX_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -1056,11 +1056,21 @@
   function isFreshTimestamp(raw) {
     if (!raw) return false;
     const norm = String(raw).trim().replace(/\//g, '-');
-    // Accept YYYY-MM-DD or YYYY-MM-DD HH:MM (treated as JST +09:00)
-    const m = norm.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
-    if (!m) return false;
+    // Accept YYYY-MM-DD [HH:MM(:SS)] or MM/DD/YYYY [HH:MM(:SS)] (treated as JST +09:00)
+    let y, mo, d, hh, mi;
+    let m = norm.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[ T](\d{1,2}):(\d{2}))?/);
+    if (m) {
+      [, y, mo, d, hh, mi] = m;
+    } else if ((m = norm.match(/^(\d{1,2})-(\d{1,2})-(\d{4})(?:[ T](\d{1,2}):(\d{2}))?/))) {
+      const a = Number(m[1]), b = Number(m[2]);
+      // Treat as MM-DD-YYYY (Google Sheets US locale) unless first number > 12 (DD-MM-YYYY)
+      if (a > 12 && b <= 12) { d = m[1]; mo = m[2]; } else { mo = m[1]; d = m[2]; }
+      y = m[3]; hh = m[4]; mi = m[5];
+    } else {
+      return false;
+    }
     const pad = n => String(n).padStart(2, '0');
-    const iso = `${m[1]}-${pad(m[2])}-${pad(m[3])}T${pad(m[4] || '23')}:${pad(m[5] || '59')}:00+09:00`;
+    const iso = `${y}-${pad(mo)}-${pad(d)}T${pad(hh || '23')}:${pad(mi || '59')}:00+09:00`;
     const ts = Date.parse(iso);
     if (Number.isNaN(ts)) return false;
     const ageHours = (Date.now() - ts) / 3600000;
