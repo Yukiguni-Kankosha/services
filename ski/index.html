@@ -399,7 +399,7 @@
   // Optional zero-script override: paste your published Google Sheet CSV URL below to enable sudden front-desk alerts.
   // open, sight & delayed stay visible until cleared; closed (and note-only rows) auto-expire after STATUS_TTL_HOURS (default: 48h).
   // Expected columns: Resort_Code, Resort_JP, Status (open|sight|delayed|closed), Note_JP, Note_EN, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
-  const STATUS_SHEET_CSV = '';
+  const STATUS_SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRHAXjST96IPvzjIYK4zC0O2kUDWTikbhycAeeRzofpyzzrliwiThjGNrsfiWBogrbe6mOk2U-tlJqd/pub?gid=0&single=true&output=csv';
   const STATUS_TTL_HOURS = 48;
   const WX_CACHE_KEY = 'yuzawa_resort_wx_v2';
   const WX_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes
@@ -1079,20 +1079,54 @@
 
   // Optional live Google Sheet CSV override (no scripts needed; leave STATUS_SHEET_CSV blank to disable)
   // Expected columns: Resort_Code, Resort_JP, Status, Note_JP, Note_EN, Note_ZH_TR, Note_ZH_SI, Note_KO, Snow_Depth, Updated
+  const DEBUG_MODE = new URLSearchParams(location.search).get('debug') === '1';
+  function showDebug(lines) {
+    if (!DEBUG_MODE) return;
+    let box = document.getElementById('alertDebugBox');
+    if (!box) {
+      box = document.createElement('pre');
+      box.id = 'alertDebugBox';
+      box.style.cssText = 'background:#0f172a;color:#7dd3fc;border:1px solid #38bdf8;border-radius:10px;padding:12px;font-size:12px;white-space:pre-wrap;word-break:break-all;margin:0 0 14px;';
+      const grid = document.getElementById('resortGrid');
+      grid.parentNode.insertBefore(box, grid);
+    }
+    box.textContent = lines.join('\n');
+  }
+
   if (STATUS_SHEET_CSV) {
-    fetch(STATUS_SHEET_CSV).then(r => r.text()).then(csv => {
-      const rows = parseCsvRows(csv).slice(1);
-      rows.forEach(cols => {
-        const target = RESORTS.find(x => x.code === (cols[0] || '').toUpperCase());
-        if (!target) return;
+    const csvUrl = STATUS_SHEET_CSV + (STATUS_SHEET_CSV.includes('?') ? '&' : '?') + '_t=' + Date.now();
+    showDebug(['[DEBUG] Fetching:', csvUrl]);
+    fetch(csvUrl, { cache: 'no-store' }).then(r => {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + r.statusText);
+      return r.text().then(csv => ({ status: r.status, csv }));
+    }).then(({ status, csv }) => {
+      const allRows = parseCsvRows(csv);
+      const header = allRows[0] || [];
+      const rows = allRows.slice(1);
+      const dbg = [
+        `[DEBUG] HTTP ${status} | Total rows (incl header): ${allRows.length}`,
+        `Header: ${header.join(' | ')}`
+      ];
+      let applied = 0;
+      rows.forEach((cols, idx) => {
+        const code = (cols[0] || '').toUpperCase();
+        const target = RESORTS.find(x => x.code === code);
+        if (!target) {
+          if (idx === 0) dbg.push(`Row 2 unmatched code: "${code}"`);
+          return;
+        }
         const statusRaw = (cols[2] || '').toLowerCase().trim();
         const updatedRaw = (cols[9] || '').trim();
         const isPersistent = statusRaw === 'open' || statusRaw === 'sight' || statusRaw === 'delayed';
         const isTemporary = statusRaw === 'closed';
         const isFresh = isFreshTimestamp(updatedRaw);
+        if (statusRaw || updatedRaw || cols[3]) {
+          dbg.push(`Row ${idx + 2} ${code}: status="${statusRaw}" updated="${updatedRaw}" fresh=${isFresh} cols=${cols.length}`);
+        }
         // open / sight / delayed stay visible until cleared; closed auto-expires after STATUS_TTL_HOURS
         if (isPersistent || (isTemporary && isFresh)) {
           target.liveStatus = statusRaw;
+          applied++;
         } else if (isTemporary && !isFresh) {
           return; // Expired sudden alert falls back cleanly to neutral area tag
         } else if (!isFresh) {
@@ -1109,8 +1143,15 @@
         if (cols[8]) target.snow = cols[8];
         if (updatedRaw) target.updated = updatedRaw;
       });
+      dbg.push(`Applied status count: ${applied}`);
+      showDebug(dbg);
       renderGrid();
-    }).catch(() => {});
+    }).catch(err => {
+      console.warn('Alert CSV load failed:', err);
+      showDebug(['[DEBUG] Fetch failed:', String(err)]);
+    });
+  } else {
+    showDebug(['[DEBUG] STATUS_SHEET_CSV is blank!']);
   }
 
   applyUI();
