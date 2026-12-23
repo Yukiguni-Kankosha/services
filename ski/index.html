@@ -224,6 +224,33 @@
       line-height: 1.45;
       min-height: 34px;
     }
+    .jp-notice-details {
+      margin-top: 4px;
+    }
+    .jp-notice-details summary {
+      cursor: pointer;
+      color: #94a3b8;
+      font-size: 0.72rem;
+      font-weight: 600;
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+    .jp-notice-details summary::-webkit-details-marker { display: none; }
+    .jp-notice-details summary::before { content: '▸'; font-size: 0.68rem; }
+    .jp-notice-details[open] summary::before { content: '▾'; }
+    .jp-notice-details .jp-orig {
+      margin-top: 4px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      color: #fde68a;
+      font-size: 0.72rem;
+      line-height: 1.45;
+    }
     .override-line {
       color: #fde68a;
       font-weight: 600;
@@ -911,6 +938,89 @@
     }[s]));
   }
 
+    const ORIG_JP_LABEL = {
+    en: 'Original notice (JP)',
+    zh_tr: '原文通知（日文）',
+    zh_si: '原文通知（日文）',
+    ko: '원문 안내 (일본어)'
+  };
+
+  function summarizeJpNotice(jpText, status, lang) {
+    const t = jpText || '';
+    const has = (...kws) => kws.some(k => t.includes(k));
+    const hasThinSnow = has('ブッシュ', '積雪が少ない', '積雪量が十分ではない', '十分ご注意');
+    const hasRopewaySight = has('ロープウェイ') && has('観光営業');
+    const hasMaintenance = has('設備点検', '本日営業休止', '終日休止', '終日休業');
+    const hasPostponed = has('延期', '見合わせ', '営業休止');
+    const hasLowSnow = has('雪不足', '積雪不足', '降雪不足', '小雪', '積雪量が不足', '滑走が困難', '積雪になるほどの降雪が見込めない');
+    const hasOpen = status === 'open' || has('一部可能', '滑走可能', '営業を再開');
+
+    const pick = (en, zh_tr, zh_si, ko) => ({ en, zh_tr, zh_si, ko }[lang] || en);
+
+    if (hasMaintenance || status === 'closed') {
+      return pick(
+        'Closed today for maintenance or temporary suspension. Check the official site before visiting.',
+        '今日因設備檢修或臨時停運暫停營業，出發前請確認官方網站。',
+        '今日因设备检修或临时停运暂停营业，出发前请确认官方网站。',
+        '설비 점검 또는 임시 휴업으로 오늘 운영하지 않습니다. 방문 전 공식 사이트를 확인하세요.'
+      );
+    }
+    if (hasRopewaySight || status === 'sight') {
+      return pick(
+        'Ropeway sightseeing open; ski slopes not yet open. Check the official site for hours.',
+        '纜車觀光營業中，滑雪場尚未開放。營業時間請確認官方網站。',
+        '缆车观光营业中，滑雪场尚未开放。营业时间请确认官方网站。',
+        '로프웨이 관광 영업 중이며 스키 슬로프는 미개장입니다. 운영 시간은 공식 사이트를 확인하세요.'
+      );
+    }
+    if (hasOpen && hasThinSnow) {
+      return pick(
+        'Partially open. Thin snow / exposed bushes reported — ski with extra caution.',
+        '部分滑道開放。部分區域積雪較薄或有草叢外露，滑行請多加注意。',
+        '部分滑道开放。部分区域积雪较薄或有灌木外露，滑行请多加注意。',
+        '일부 코스 개장. 적설이 얕고 수풀이 노출된 구간이 있으니 주의하여 활주하세요.'
+      );
+    }
+    if (hasOpen) {
+      return pick(
+        'Partially open today. Check the official site for open courses and lifts.',
+        '今日部分開放，開放滑道與纜車請確認官方網站。',
+        '今日部分开放，开放滑道与缆车请确认官方网站。',
+        '오늘 일부 개장 중입니다. 개방 코스 및 리프트는 공식 사이트를 확인하세요.'
+      );
+    }
+    if (hasPostponed && hasLowSnow) {
+      return pick(
+        'Opening postponed due to insufficient snow. Check the official site for updates.',
+        '因積雪不足延期開放，最新開園資訊請確認官方網站。',
+        '因积雪不足延期开放，最新开园信息请确认官方网站。',
+        '적설량 부족으로 개장이 연기되었습니다. 최신 일정은 공식 사이트를 확인하세요.'
+      );
+    }
+    if (hasPostponed || status === 'delayed') {
+      return pick(
+        'Opening delayed or temporarily suspended. Check the official site for updates.',
+        '延期開放或暫停營業，最新資訊請確認官方網站。',
+        '延期开放或暂停营业，最新信息请确认官方网站。',
+        '개장 연기 또는 임시 중단 상태입니다. 최신 정보는 공식 사이트를 확인하세요.'
+      );
+    }
+    if (has('オープン予定')) {
+      return pick(
+        'Scheduled to open pending snow conditions. Check the official site for updates.',
+        '預計視積雪狀況開放，最新消息請確認官方網站。',
+        '预计视积雪情况开放，最新消息请确认官方网站。',
+        '적설 상황에 따라 개장 예정입니다. 최신 소식은 공식 사이트를 확인하세요.'
+      );
+    }
+    return pick(
+      'Official Japanese notice available below — check the official site for full details.',
+      '下方附有官方日文公告，詳情請參閱官方網站。',
+      '下方附有官方日文公告，详情请参阅官方网站。',
+      '아래에서 일본어 공식 안내 원문을 확인할 수 있습니다.'
+    );
+  }
+
   function renderGrid() {
     const grid = document.getElementById('resortGrid');
     const items = RESORTS.filter(r => {
@@ -929,13 +1039,25 @@
         ? (UI.statusLabels[r.liveStatus][currentLang] || UI.statusLabels[r.liveStatus].en)
         : UI.areaLabels[r.area][currentLang];
       const baseNote = r.notes[currentLang] || r.notes.en;
-      const overrideNote = r.overrideNotes && (r.overrideNotes[currentLang] || r.overrideNotes.jp || r.overrideNotes.en);
+      const directNote = r.overrideNotes && (r.overrideNotes[currentLang] || '');
+      const jpRawNote = r.overrideNotes && (r.overrideNotes.jp || '');
+      const fallbackEnNote = r.overrideNotes && (r.overrideNotes.en || '');
+      const hasNotice = Boolean(directNote || jpRawNote || fallbackEnNote);
       const parts = [];
       if (r.snow) parts.push(`❄️ ${escapeHtml(r.snow)}`);
       if (r.updated) parts.push(escapeHtml(r.updated));
-      const prefix = parts.length ? `${parts.join(' · ')}${overrideNote ? ' — ' : ''}` : '';
-      const overrideHeader = (parts.length || overrideNote)
-        ? `<div class="override-line">${prefix}${overrideNote ? escapeHtml(overrideNote) : ''}</div>`
+      let overrideBody = '';
+      if (directNote) {
+        overrideBody = `${parts.length ? ' — ' : ''}${escapeHtml(directNote)}`;
+      } else if (jpRawNote && currentLang !== 'jp') {
+        const summary = summarizeJpNotice(jpRawNote, r.liveStatus, currentLang);
+        const origLabel = ORIG_JP_LABEL[currentLang] || ORIG_JP_LABEL.en;
+        overrideBody = `${parts.length ? ' — ' : ''}${escapeHtml(summary)}<details class="jp-notice-details"><summary>${escapeHtml(origLabel)}</summary><div class="jp-orig">${escapeHtml(jpRawNote)}</div></details>`;
+      } else if (fallbackEnNote) {
+        overrideBody = `${parts.length ? ' — ' : ''}${escapeHtml(fallbackEnNote)}`;
+      }
+      const overrideHeader = (parts.length || hasNotice)
+        ? `<div class="override-line">${parts.join(' · ')}${overrideBody}</div>`
         : '';
       return `
         <div class="card">
