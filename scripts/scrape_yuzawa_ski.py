@@ -84,7 +84,9 @@ def infer_status(raw_status: str, note: str) -> str:
     # Sudden inspection / all-day suspension takes highest priority
     if any(k in n for k in ("本日営業休止", "終日休止", "設備点検作業")):
         return "closed"
-    if "滑走可" in s or "一部滑走" in s or "全面滑走" in s:
+    if ("滑走可" in s or "一部滑走" in s or "全面滑走" in s
+            or "一部可能" in s or "全面可能" in s
+            or ("可能" in s and "不可能" not in s)):
         return "open"
     if "観光営業" in n and "オープン前" in s:
         return "sight"
@@ -154,6 +156,8 @@ def main() -> int:
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(resorts)} resorts to {OUT_PATH}")
+    for c, e in resorts.items():
+        print(f"  {c}: status={e['status']!r} raw={e['raw_status']!r} snow={e['snow']!r} updated={e['updated']!r}")
     return 0
 
 
