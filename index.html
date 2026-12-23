@@ -891,13 +891,13 @@
           🕒 Daily Departures (Northbound)
         </div>
         <select id="trainDestFilter" onchange="filterTrainTable()" style="font-size:0.78rem;padding:4px 8px;border-radius:6px;background:var(--bg);color:var(--text);border:1px solid var(--border);">
-          <option value="all">All Stations / 全駅</option>
-          <option value="ishiuchi">Ishiuchi / 石打 (JR only)</option>
-          <option value="jokoku">Jōetsu Kokusai / 上越国際 (JR only)</option>
-          <option value="shiozawa">Shiozawa / 塩沢</option>
-          <option value="muikamachi">Muikamachi / 六日町</option>
-          <option value="tokamachi">Tokamachi / 十日町 (Hokuhoku)</option>
-          <option value="matsudai">Matsudai / まつだい (Hokuhoku)</option>
+          <option value="all" data-i18n="train_opt_all">All Stations</option>
+          <option value="ishiuchi" data-i18n="train_opt_ishiuchi">Ishiuchi (JR only)</option>
+          <option value="jokoku" data-i18n="train_opt_jokoku">Jōetsu Kokusai (JR only)</option>
+          <option value="shiozawa" data-i18n="train_opt_shiozawa">Shiozawa</option>
+          <option value="muikamachi" data-i18n="train_opt_muikamachi">Muikamachi</option>
+          <option value="tokamachi" data-i18n="train_opt_tokamachi">Tokamachi (Hokuhoku)</option>
+          <option value="matsudai" data-i18n="train_opt_matsudai">Matsudai (Hokuhoku)</option>
         </select>
       </div>
       <table>
@@ -909,30 +909,30 @@
           </tr>
         </thead>
         <tbody style="font-size: 0.76rem;">
-          <tr data-line="jr"><td><strong>06:34</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>07:09</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>08:02</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>08:20</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>09:03</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>09:14</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>10:30</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>10:41</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="hokuhoku"><td><strong>11:41</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>12:14</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>13:14</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>13:26</strong></td><td>Hokuhoku (Saigata)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>14:16</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>15:12</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>16:10</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>17:10</strong></td><td>Hokuhoku (Saigata)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>17:18</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>18:06</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>18:51</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>20:06</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>20:33</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>21:01</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>21:34</strong></td><td>JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>22:31</strong></td><td>Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;">Muikamachi · Tokamachi · Matsudai<br><span style="opacity:0.9;">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>06:34</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>07:09</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>08:02</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>08:20</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>09:03</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>09:14</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>10:30</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>10:41</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="hokuhoku"><td><strong>11:41</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>12:14</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>13:14</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>13:26</strong></td><td data-i18n="train_line_hoku_saigata">Hokuhoku (Saigata)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>14:16</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>15:12</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>16:10</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>17:10</strong></td><td data-i18n="train_line_hoku_saigata">Hokuhoku (Saigata)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>17:18</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>18:06</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>18:51</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>20:06</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>20:33</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>21:01</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>21:34</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>22:31</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1272,6 +1272,97 @@
       ko: "2026년 11월 30일까지 1,000엔 할인 진행 중 (수요일 휴무)"
     },
 
+    train_opt_all: {
+      en: "All Stations",
+      jp: "全駅",
+      zh_tr: "全部車站",
+      zh_si: "全部车站",
+      ko: "전체 역"
+    },
+    train_opt_ishiuchi: {
+      en: "Ishiuchi (JR only)",
+      jp: "石打（JRのみ）",
+      zh_tr: "石打（僅限JR）",
+      zh_si: "石打（仅限JR）",
+      ko: "이시우치 (JR만 정차)"
+    },
+    train_opt_jokoku: {
+      en: "Jōetsu Kokusai (JR only)",
+      jp: "上越国際（JRのみ）",
+      zh_tr: "上越國際（僅限JR）",
+      zh_si: "上越国际（仅限JR）",
+      ko: "조에츠코쿠사이 (JR만 정차)"
+    },
+    train_opt_shiozawa: {
+      en: "Shiozawa",
+      jp: "塩沢",
+      zh_tr: "鹽澤",
+      zh_si: "盐泽",
+      ko: "시오자와"
+    },
+    train_opt_muikamachi: {
+      en: "Muikamachi",
+      jp: "六日町",
+      zh_tr: "六日町",
+      zh_si: "六日町",
+      ko: "무이카마치"
+    },
+    train_opt_tokamachi: {
+      en: "Tokamachi (Hokuhoku)",
+      jp: "十日町（ほくほく線）",
+      zh_tr: "十日町（北北線）",
+      zh_si: "十日町（北北线）",
+      ko: "토카마치 (호쿠호쿠선)"
+    },
+    train_opt_matsudai: {
+      en: "Matsudai (Hokuhoku)",
+      jp: "まつだい（ほくほく線）",
+      zh_tr: "松代（北北線）",
+      zh_si: "松代（北北线）",
+      ko: "마쓰다이 (호쿠호쿠선)"
+    },
+    train_line_jr_nagaoka: {
+      en: "JR Joetsu (Nagaoka)",
+      jp: "JR上越線（長岡行）",
+      zh_tr: "JR上越線（往長岡）",
+      zh_si: "JR上越线（往长冈）",
+      ko: "JR 조에츠선 (나가오카행)"
+    },
+    train_line_hoku_naoetsu: {
+      en: "Hokuhoku (Naoetsu)",
+      jp: "ほくほく線（直江津行）",
+      zh_tr: "北北線（往直江津）",
+      zh_si: "北北线（往直江津）",
+      ko: "호쿠호쿠선 (나오에츠행)"
+    },
+    train_line_hoku_saigata: {
+      en: "Hokuhoku (Saigata)",
+      jp: "ほくほく線（犀潟行）",
+      zh_tr: "北北線（往犀潟）",
+      zh_si: "北北线（往犀潟）",
+      ko: "호쿠호쿠선 (사이가타행)"
+    },
+    train_stops_jr: {
+      en: "Ishiuchi · Jōkoku · Muikamachi",
+      jp: "石打・上越国際・六日町",
+      zh_tr: "石打・上越國際・六日町",
+      zh_si: "石打・上越国际・六日町",
+      ko: "이시우치 · 조에츠코쿠사이 · 무이카마치"
+    },
+    train_stops_hoku: {
+      en: "Muikamachi · Tokamachi · Matsudai",
+      jp: "六日町・十日町・まつだい",
+      zh_tr: "六日町・十日町・松代",
+      zh_si: "六日町・十日町・松代",
+      ko: "무이카마치 · 토카마치 · 마쓰다이"
+    },
+    train_skips_note: {
+      en: "(Skips Ishiuchi &amp; Jōkoku)",
+      jp: "（石打・上越国際は通過）",
+      zh_tr: "（不停石打・上越國際）",
+      zh_si: "（不停石打・上越国际）",
+      ko: "(이시우치·조에츠코쿠사이 무정차)"
+    },
     train_title: {
       en: "Local Trains (JR Joetsu & Hokuhoku Line)",
       jp: "普通列車（JR上越線・北越急行ほくほく線）",
