@@ -1,9 +1,9 @@
 {
   "source": "https://www.e-yuzawa.gr.jp/ski-print/",
-  "fetched_at": "2026-12-23 12:32 JST",
+  "fetched_at": "2026-12-23 16:50 JST",
   "resorts": {
     "NAEBA": {
-      "status": "",
+      "status": "open",
       "raw_status": "一部可能",
       "snow": "20cm",
       "temp_c": "-6",
@@ -11,7 +11,7 @@
       "note_jp": "J1.筍平ゲレンデの1コース滑走可能。積雪が少ないため、ブッシュ等がございますので、滑走には十分ご注意ください。"
     },
     "KAGURA": {
-      "status": "",
+      "status": "open",
       "raw_status": "一部可能",
       "snow": "40cm",
       "temp_c": "-6",
