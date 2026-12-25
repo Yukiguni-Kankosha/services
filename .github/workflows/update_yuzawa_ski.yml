@@ -2,9 +2,10 @@ name: Update Yuzawa Ski Snow JSON
 
 on:
   schedule:
-    # Runs daily at 08:30 JST (23:30 UTC) and 13:30 JST (04:30 UTC)
-    - cron: '30 23 * * *'
-    - cron: '30 4 * * *'
+    # Daily at 08:17 JST, 09:47 JST, and 13:17 JST (odd minutes avoid UTC queue spikes)
+    - cron: '17 23 * * *'
+    - cron: '47 0 * * *'
+    - cron: '17 4 * * *'
   workflow_dispatch:
 
 permissions:
