@@ -90,11 +90,28 @@ def infer_status(raw_status: str, note: str) -> str:
         return "open"
     if "観光営業" in n and "オープン前" in s:
         return "sight"
-    if any(k in n for k in ("延期", "見合わせ", "営業休止", "雪不足")):
+    if any(k in s for k in ("延期", "見合わせ", "営業休止", "休止")) or any(k in n for k in ("延期", "見合わせ", "営業休止", "雪不足")):
         return "delayed"
     if "オープン前" in s:
+        if any(k in n for k in ("積雪状況次第", "オープン予定", "営業予定")):
+            return "delayed"
         return ""
     return ""
+
+
+def trim_note(text: str, limit: int = 400) -> str:
+    """Trim long notices cleanly at the last sentence boundary before limit."""
+    t = (text or "").strip()
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    last_period = cut.rfind("。")
+    if last_period >= limit // 2:
+        return cut[:last_period + 1]
+    last_space = cut.rfind(" ")
+    if last_space >= limit // 2:
+        return cut[:last_space].rstrip() + "…"
+    return cut.rstrip() + "…"
 
 
 def main() -> int:
@@ -131,7 +148,7 @@ def main() -> int:
             "snow": snow,
             "temp_c": temp_raw,
             "updated": updated,
-            "note_jp": note_jp[:280],
+            "note_jp": trim_note(note_jp, 400),
         }
 
         # Kagura has two rows (Mitsumata & Tashiro): prefer whichever has snow depth or newer timestamp
