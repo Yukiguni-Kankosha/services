@@ -997,20 +997,20 @@
         '적설량 부족으로 개장이 연기되었습니다. 최신 일정은 공식 사이트를 확인하세요.'
       );
     }
+    if (!hasPostponed && has('積雪状況次第', 'オープン予定', '営業予定')) {
+      return pick(
+        'Scheduled to open pending snow conditions. Check the official site for updates.',
+        '預計視積雪狀況開放，最新消息請確認官方網站。',
+        '预计视积雪情况开放，最新消息请确认官方网站。',
+        '적설 상황에 따라 개장 예정입니다. 최신 소식은 공식 사이트를 확인하세요.'
+      );
+    }
     if (hasPostponed || status === 'delayed') {
       return pick(
         'Opening delayed or temporarily suspended. Check the official site for updates.',
         '延期開放或暫停營業，最新資訊請確認官方網站。',
         '延期开放或暂停营业，最新信息请确认官方网站。',
         '개장 연기 또는 임시 중단 상태입니다. 최신 정보는 공식 사이트를 확인하세요.'
-      );
-    }
-    if (has('オープン予定')) {
-      return pick(
-        'Scheduled to open pending snow conditions. Check the official site for updates.',
-        '預計視積雪狀況開放，最新消息請確認官方網站。',
-        '预计视积雪情况开放，最新消息请确认官方网站。',
-        '적설 상황에 따라 개장 예정입니다. 최신 소식은 공식 사이트를 확인하세요.'
       );
     }
     return pick(
@@ -1274,7 +1274,7 @@
             target.liveStatus = (isPersistent || (isTemporary && isFresh)) ? st : '';
             target.snow = entry.snow || '';
             target.updated = entry.updated || '';
-            target.overrideNotes = (entry.note_jp && (isPersistent || (isTemporary && isFresh)))
+            target.overrideNotes = (entry.note_jp && (!isTemporary || isFresh))
               ? { jp: entry.note_jp, en: '', zh_tr: '', zh_si: '', ko: '' }
               : null;
           } else {
@@ -1283,7 +1283,7 @@
             }
             if (entry.snow && !target.snow) target.snow = entry.snow;
             if (entry.updated && !target.updated) target.updated = entry.updated;
-            if (entry.note_jp && !target.overrideNotes && (isPersistent || (isTemporary && isFresh))) {
+            if (entry.note_jp && !target.overrideNotes && (!isTemporary || isFresh)) {
               target.overrideNotes = { jp: entry.note_jp, en: '', zh_tr: '', zh_si: '', ko: '' };
             }
           }
