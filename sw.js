@@ -14,7 +14,7 @@
  */
 
 const CACHE_PREFIX = 'yuzawa-services-';
-const CACHE_VERSION = 'v2.3.2';
+const CACHE_VERSION = 'v2.3.3';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 // Each file is saved on its own. A file that does not exist yet (for example a PDF that
@@ -32,7 +32,7 @@ const PRECACHE = [
 ];
 
 // Files staff edit: try the network first (short wait), then the saved copy.
-const NETWORK_FIRST = [/\/guide-data\.js$/];
+const NETWORK_FIRST = [/\/guide-data\.js$/, /\/yuzawa_snow\.json$/];
 
 // If a saved copy exists, give up on the network after this long.
 const NETWORK_TIMEOUT_MS = 4000;
