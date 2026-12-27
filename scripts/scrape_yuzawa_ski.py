@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import time
 import urllib.request
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
@@ -113,14 +114,31 @@ def trim_note(text: str, limit: int = 400) -> str:
         return cut[:last_space].rstrip() + "…"
     return cut.rstrip() + "…"
 
-
 def main() -> int:
     req = urllib.request.Request(
         URL,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; YukiguniSkiBot/1.0)"},
+        headers={
+            "User-Agent": (
+                "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+                "AppleWebKit/537.36 (KHTML, like Gecko) Safari/537.36"
+            )
+        },
     )
-    with urllib.request.urlopen(req, timeout=20) as resp:
-        html = resp.read().decode("utf-8", errors="replace")
+    html = ""
+    last_err = None
+    for attempt in range(1, 4):
+        try:
+            with urllib.request.urlopen(req, timeout=35) as resp:
+                html = resp.read().decode("utf-8", errors="replace")
+            break
+        except Exception as err:
+            last_err = err
+            print(f"Fetch attempt {attempt}/3 failed: {err}", file=sys.stderr)
+            if attempt < 3:
+                time.sleep(attempt * 5)
+    if not html:
+        print(f"ERROR: Could not fetch {URL} after 3 attempts: {last_err}", file=sys.stderr)
+        return 1
 
     parser = TableParser()
     parser.feed(html)
@@ -176,7 +194,3 @@ def main() -> int:
     for c, e in resorts.items():
         print(f"  {c}: status={e['status']!r} raw={e['raw_status']!r} snow={e['snow']!r} updated={e['updated']!r}")
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
