@@ -194,3 +194,6 @@ def main() -> int:
     for c, e in resorts.items():
         print(f"  {c}: status={e['status']!r} raw={e['raw_status']!r} snow={e['snow']!r} updated={e['updated']!r}")
     return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())
