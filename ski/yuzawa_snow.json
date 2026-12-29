@@ -1,6 +1,6 @@
 {
   "source": "https://www.e-yuzawa.gr.jp/ski-print/",
-  "fetched_at": "2026-12-29 22:09 JST",
+  "fetched_at": "2026-12-30 06:04 JST",
   "resorts": {
     "NAEBA": {
       "status": "",
@@ -44,10 +44,10 @@
     },
     "IWAPPARA": {
       "status": "",
-      "raw_status": "0",
+      "raw_status": "-1",
       "snow": "",
-      "temp_c": "15",
-      "updated": "2026-12-29 06:08",
+      "temp_c": "40",
+      "updated": "2026-12-30 05:59",
       "note_jp": "一部可能"
     },
     "KANDATSU": {
@@ -70,8 +70,8 @@
       "status": "",
       "raw_status": "-1",
       "snow": "",
-      "temp_c": "15",
-      "updated": "2026-12-29 06:53",
+      "temp_c": "25",
+      "updated": "2026-12-30 05:55",
       "note_jp": "一部可能"
     },
     "YUZAWA_KOGEN": {
@@ -84,10 +84,10 @@
     },
     "GALA": {
       "status": "",
-      "raw_status": "-1.2",
+      "raw_status": "-3.4",
       "snow": "",
-      "temp_c": "40",
-      "updated": "2026-12-29 05:35",
+      "temp_c": "50",
+      "updated": "2026-12-30 05:24",
       "note_jp": "一部可能"
     }
   }
