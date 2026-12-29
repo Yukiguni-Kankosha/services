@@ -126,9 +126,9 @@ def main() -> int:
     )
     html = ""
     last_err = None
-    for attempt in range(1, 4):
+    for attempt in range(1, 3):
         try:
-            with urllib.request.urlopen(req, timeout=35) as resp:
+            with urllib.request.urlopen(req, timeout=15) as resp:
                 html = resp.read().decode("utf-8", errors="replace")
             break
         except Exception as err:
