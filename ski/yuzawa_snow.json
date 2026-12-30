@@ -1,6 +1,6 @@
 {
   "source": "https://www.e-yuzawa.gr.jp/ski-print/",
-  "fetched_at": "2026-12-30 09:04 JST",
+  "fetched_at": "2026-12-30 10:04 JST",
   "resorts": {
     "NAEBA": {
       "status": "",
@@ -20,10 +20,10 @@
     },
     "SNOWWOOD": {
       "status": "",
-      "raw_status": "0",
+      "raw_status": "-1",
       "snow": "",
-      "temp_c": "20",
-      "updated": "2026-12-29 15:44",
+      "temp_c": "40",
+      "updated": "2026-12-30 09:06",
       "note_jp": "一部可能"
     },
     "NAKAZATO": {
