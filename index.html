@@ -8,14 +8,30 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('yuzawa_theme');
+        var theme = (saved === 'light' || saved === 'dark')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <style>
     :root {
       --bg: #0f172a;
       --card-bg: #1e293b;
+      --surface-bg: #0f172a;
       --border: #334155;
       --text: #f8fafc;
+      --text-main: var(--text);
       --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
       --accent: #38bdf8;
       --accent-hover: #0284c7;
       --warning: #ef4444;
@@ -28,6 +44,27 @@
       --purple-bg: rgba(168, 85, 247, 0.15);
     }
 
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --surface-bg: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --text-main: var(--text);
+      --text-muted: #475569;
+      --text-soft: #334155;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --warning: #dc2626;
+      --warning-bg: #fef2f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -36,6 +73,7 @@
       color: var(--text);
       padding: 16px;
       line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
@@ -50,7 +88,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
     }
 
     .nav-back-btn {
@@ -68,7 +121,25 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .nav-back-btn:hover {
-      background: var(--border);
+      background: var(--surface-bg);
+      border-color: var(--accent);
+    }
+
+    .theme-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .theme-toggle-btn:hover {
       border-color: var(--accent);
     }
 
@@ -91,10 +162,14 @@
       padding: 16px;
       margin-bottom: 14px;
     }
+    [data-theme="light"] .hero-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
     .hero-title {
       font-size: 1.25rem;
       font-weight: 800;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 4px;
     }
     .hero-sub {
@@ -130,6 +205,9 @@
       color: #0f172a;
       border-color: var(--accent);
     }
+    [data-theme="light"] .season-btn.active {
+      color: #ffffff;
+    }
 
     /* Triage Quick Navigation */
     .triage-grid {
@@ -155,8 +233,10 @@
     }
     .triage-card:hover {
       border-color: var(--accent);
-      background: #1e293b;
       transform: translateY(-2px);
+    }
+    [data-theme="light"] .triage-card {
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     }
     .triage-icon { font-size: 1.5rem; }
     .triage-label { font-size: 0.8rem; font-weight: 600; }
@@ -168,6 +248,9 @@
       flex-direction: row;
       justify-content: space-between;
       padding: 14px 16px;
+    }
+    [data-theme="light"] .triage-ai {
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);
     }
     .triage-ai .triage-icon { font-size: 1.8rem; }
     .triage-ai-text {
@@ -193,6 +276,9 @@
       padding: 16px;
       margin-bottom: 16px;
     }
+    [data-theme="light"] .section-card {
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
 
     .section-title {
       font-size: 1.05rem;
@@ -202,6 +288,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
     .section-desc {
@@ -225,6 +312,9 @@
     .status-open { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #10b981; }
     .status-closing { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid #f59e0b; }
     .status-closed { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #ef4444; }
+    [data-theme="light"] .status-open { background: #ecfdf5; color: #047857; border-color: #10b981; }
+    [data-theme="light"] .status-closing { background: #fffbeb; color: #b45309; border-color: #f59e0b; }
+    [data-theme="light"] .status-closed { background: #fef2f2; color: #b91c1c; border-color: #ef4444; }
 
     /* Tattoo Policy Badges */
     .tattoo-badge {
@@ -240,6 +330,11 @@
       color: #34d399;
       border: 1px solid rgba(16, 185, 129, 0.5);
     }
+    [data-theme="light"] .tattoo-ok {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #10b981;
+    }
 
     /* Flashcard Trigger Buttons */
     .flashcard-btn {
@@ -254,13 +349,21 @@
       font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 6px;
+      margin-top: 2px;
       transition: all 0.15s ease;
       margin-left: auto;
     }
     .flashcard-btn:hover {
       background: rgba(56, 189, 248, 0.25);
       border-color: var(--accent);
+    }
+    [data-theme="light"] .flashcard-btn {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #0369a1;
+    }
+    [data-theme="light"] .flashcard-btn:hover {
+      background: #bae6fd;
     }
 
     /* Callout & Alert Blocks */
@@ -291,6 +394,11 @@
       border: 1px solid var(--purple);
       color: #e9d5ff;
     }
+    [data-theme="light"] .alert-warning { color: #7f1d1d; }
+    [data-theme="light"] .alert-amber { color: #78350f; }
+    [data-theme="light"] .alert-emerald { color: #064e3b; }
+    [data-theme="light"] .alert-purple { color: #4c1d95; }
+
     .alert-title {
       font-weight: 700;
       font-size: 0.85rem;
@@ -304,6 +412,81 @@
     .alert-amber .alert-title { color: #fbbf24; }
     .alert-emerald .alert-title { color: #34d399; }
     .alert-purple .alert-title { color: #c084fc; }
+    [data-theme="light"] .alert-warning .alert-title { color: #b91c1c; }
+    [data-theme="light"] .alert-amber .alert-title { color: #b45309; }
+    [data-theme="light"] .alert-emerald .alert-title { color: #047857; }
+    [data-theme="light"] .alert-purple .alert-title { color: #6d28d9; }
+
+    /* Compact collapsible alert */
+    details.compact-alert {
+      padding: 0;
+      border-width: 1.5px;
+    }
+    details.compact-alert > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f87171;
+    }
+    details.compact-alert > summary::-webkit-details-marker { display: none; }
+    [data-theme="light"] details.compact-alert > summary { color: #b91c1c; }
+    .compact-alert-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .compact-alert-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .compact-alert-chevron {
+      font-size: 0.72rem;
+      opacity: 0.8;
+      transition: transform 0.15s ease;
+    }
+    details.compact-alert[open] .compact-alert-chevron {
+      transform: rotate(180deg);
+    }
+    .compact-alert-body {
+      padding: 0 12px 11px;
+      border-top: 1px solid rgba(239, 68, 68, 0.25);
+      padding-top: 8px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .cashless-tag {
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(239, 68, 68, 0.25);
+      border: 1px solid var(--warning);
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .cashless-tag {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    .rw-ticket-content {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    [data-theme="light"] .rw-ticket-content {
+      color: #064e3b;
+    }
 
     /* Action Buttons Grid */
     .action-grid {
@@ -322,7 +505,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #0f172a;
+      background: var(--surface-bg);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
@@ -332,12 +515,20 @@
     }
     .action-btn:hover {
       border-color: var(--accent);
-      background: #1e293b;
+      background: var(--card-bg);
+    }
+    .action-btn.primary-action {
+      border-color: rgba(56, 189, 248, 0.55);
+      background: rgba(56, 189, 248, 0.10);
+    }
+    [data-theme="light"] .action-btn.primary-action {
+      border-color: #38bdf8;
+      background: #e0f2fe;
     }
     .btn-main {
       font-size: 0.84rem;
       font-weight: 600;
-      color: #fff;
+      color: var(--text);
     }
     .btn-desc {
       font-size: 0.72rem;
@@ -354,12 +545,17 @@
 
     /* Structured Tables */
     .table-container {
-      background: #0f172a;
+      background: var(--surface-bg);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
       margin-bottom: 12px;
       overflow-x: auto;
+    }
+    .table-heading {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--text);
     }
     table {
       width: 100%;
@@ -376,24 +572,32 @@
     td {
       padding: 8px 4px;
       border-bottom: 1px solid rgba(51, 65, 85, 0.4);
-      color: #cbd5e1;
+      color: var(--text-soft);
+    }
+    [data-theme="light"] td {
+      border-bottom-color: #e2e8f0;
     }
     tr:last-child td { border-bottom: none; }
     .price-col {
       text-align: right;
       font-weight: 700;
-      color: #38bdf8;
+      color: var(--accent);
     }
+    .train-jr-cell { color: #34d399; font-size: 0.7rem; }
+    .train-hoku-cell { color: #fbbf24; font-size: 0.7rem; }
+    [data-theme="light"] .train-jr-cell { color: #047857; }
+    [data-theme="light"] .train-hoku-cell { color: #b45309; }
 
     /* Feature List */
     .feature-list {
       margin: 0;
       padding-left: 18px;
       font-size: 0.78rem;
-      color: #cbd5e1;
+      color: var(--text-soft);
       line-height: 1.6;
     }
     .feature-list strong { color: #fbbf24; }
+    [data-theme="light"] .feature-list strong { color: #b45309; }
 
     /* Flashcard Modal (Offline Card View) */
     .modal-backdrop {
@@ -414,13 +618,13 @@
       display: flex;
     }
     .modal-card {
-      background: #1e293b;
+      background: var(--card-bg);
       border: 2px solid var(--accent);
       border-radius: 18px;
       max-width: 520px;
       width: 100%;
       padding: 22px 14px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
       text-align: center;
       position: relative;
     }
@@ -434,7 +638,7 @@
     }
     .modal-jp-text {
       background: #000000;
-      border: 2px solid #38bdf8;
+      border: 2px solid var(--accent);
       border-radius: 12px;
       padding: 18px 10px;
       font-size: clamp(1.4rem, 5.4vw, 1.85rem);
@@ -450,7 +654,7 @@
     }
     .modal-meaning {
       font-size: 1rem;
-      color: #94a3b8;
+      color: var(--text-muted);
       margin-bottom: 20px;
       line-height: 1.45;
       font-weight: 500;
@@ -466,6 +670,9 @@
       cursor: pointer;
       width: 100%;
       transition: background 0.15s;
+    }
+    [data-theme="light"] .modal-close-btn {
+      color: #ffffff;
     }
     .modal-close-btn:hover {
       background: var(--accent-hover);
@@ -509,14 +716,18 @@
       gap: 8px;
       color: #e2e8f0;
     }
+    [data-theme="light"] .stroll-block .feature-list {
+      color: #064e3b;
+    }
     .stroll-block .feature-list strong { color: #34d399; }
+    [data-theme="light"] .stroll-block .feature-list strong { color: #047857; }
   </style>
 </head>
 <body>
 
 <div class="container">
   <header>
-    <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+    <div class="header-nav">
       <a href="https://yukiguni-kankosha.github.io/transit-digitization/" class="nav-back-btn">
         <span>←</span>
         <span data-i18n="nav_back">Bus & Train Schedules</span>
@@ -526,13 +737,16 @@
         <span data-i18n="nav_ski">Ski Status &amp; Cams</span>
       </a>
     </div>
-    <select id="langSelect" aria-label="Language selection">
-      <option value="en">English</option>
-      <option value="jp">日本語</option>
-      <option value="zh_tr">繁體中文</option>
-      <option value="zh_si">简体中文</option>
-      <option value="ko">한국어</option>
-    </select>
+    <div class="header-controls">
+      <button type="button" id="themeToggleBtn" class="theme-toggle-btn" onclick="toggleTheme()" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">☀️</button>
+      <select id="langSelect" aria-label="Language selection">
+        <option value="en">English</option>
+        <option value="jp">日本語</option>
+        <option value="zh_tr">繁體中文</option>
+        <option value="zh_si">简体中文</option>
+        <option value="ko">한국어</option>
+      </select>
+    </div>
   </header>
 
   <div class="hero-banner">
@@ -546,19 +760,22 @@
     <button type="button" class="season-btn" id="btnSeasonWinter" onclick="setSeason('winter')" data-i18n="season_winter">❄️ Winter Season (Dec–Mar)</button>
   </div>
 
-  <!-- Winter Transit Alert Banner -->
-  <div class="alert-box alert-warning" data-season="winter" data-cms-key="wb_title" style="margin-bottom: 20px; border-width: 1.5px;">
-    <div class="alert-title" style="justify-content: space-between; flex-wrap: wrap; gap: 6px;">
-      <span style="display: inline-flex; align-items: center; gap: 6px;">
+  <!-- Winter Transit Alert Banner (Collapsible) -->
+  <details class="alert-box alert-warning compact-alert" data-season="winter" data-cms-key="wb_title" style="margin-bottom: 20px;">
+    <summary>
+      <span class="compact-alert-left">
         <span>❄️</span>
-        <strong data-i18n="wb_title">Winter Shuttle Notice (Dec 24, 2026 – Mar 22, 2027)</strong>
+        <span data-i18n="wb_title">Winter Shuttle Notice (Dec 24, 2026 – Mar 22, 2027)</span>
       </span>
-      <span style="font-size: 0.68rem; padding: 2px 6px; border-radius: 4px; background: rgba(239, 68, 68, 0.25); border: 1px solid var(--warning); color: #fff;" data-i18n="wb_cashless_tag">100% CASHLESS</span>
-    </div>
-    <div style="margin-top: 6px; font-size: 0.78rem; line-height: 1.5;" data-i18n="wb_desc">
+      <span class="compact-alert-right">
+        <span class="cashless-tag" data-i18n="wb_cashless_tag">100% CASHLESS</span>
+        <span class="compact-alert-chevron">▾</span>
+      </span>
+    </summary>
+    <div class="compact-alert-body" data-i18n="wb_desc">
       Town resort shuttles (Blue & Orange Lines) DO NOT accept cash or Suica/PASMO. Pre-purchase a 1-day pass online (¥100) or pay onboard via Credit Card tap or QR code (PayPay, Alipay, WeChat) for ¥100/ride. Departs East Exit Pole #5 & West Exit.
     </div>
-  </div>
+  </details>
 
   <!-- Dynamic Staff-Added Cards from Services_Content Sheet -->
   <div id="dynamicServicesContainer"></div>
@@ -607,7 +824,7 @@
 
     <div class="alert-box alert-emerald" style="margin-top:0;margin-bottom:12px;">
       <div class="alert-title" data-i18n="rw_ticket_title">🎫 Discounted Ropeway Tickets — Sold at Our Counter (West Exit)</div>
-      <div style="font-size:0.8rem;line-height:1.5;color:#e2e8f0;" data-i18n="rw_ticket_body">
+      <div class="rw-ticket-content" data-i18n="rw_ticket_body">
         <strong>Yuzawa Kogen Ropeway (Round-Trip, Dec 18, 2026 – Apr 4, 2027):</strong><br>
         • Adult: <strong>¥3,000</strong> <span style="opacity:0.8;">(reg. ¥3,500)</span> &nbsp;|&nbsp; Child: <strong>¥1,500</strong> <span style="opacity:0.8;">(reg. ¥1,700)</span><br>
         • Hours: <strong>8:40–16:40</strong> (last uphill <strong>16:20</strong>) &nbsp;|&nbsp; Departures every 20 min (<strong>:00, :20, :40</strong>)<br>
@@ -615,7 +832,7 @@
       </div>
     </div>
     <div class="action-grid">
-      <a id="btn-platina-link" class="action-btn" href="https://platinumaps.jp/d/echigo-yuzawa" target="_blank" rel="noopener noreferrer" style="border-color:rgba(56,189,248,0.55);background:rgba(56,189,248,0.10);">
+      <a id="btn-platina-link" class="action-btn primary-action" href="https://platinumaps.jp/d/echigo-yuzawa" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="btn-main" data-i18n="btn_platina">Town & Dining Map (PlatinaMaps) ↗</div>
           <div class="btn-desc" data-i18n="desc_platina">Live shops, izakayas, footbaths & GPS navigation</div>
@@ -719,7 +936,7 @@
       <a class="action-btn" data-season="green" data-cms-key="desc_ebike" href="https://www.snow-country-tourism.jp/posts/42399744?categoryIds=7696339" target="_blank" rel="noopener noreferrer">
         <div>
           <div class="btn-main" data-i18n="btn_ebike">Rent E-Bikes (West Exit Counter) ↗</div>
-          <div class="btn-desc" data-i18n="desc_ebike">¥1,000 discount campaign through Nov 30, 2026</div>
+          <div class="btn-desc" data-i18n="desc_ebike">Seasonal rental at the West Exit counter (closed Wednesdays)</div>
         </div>
         <span class="btn-icon">🚴</span>
       </a>
@@ -776,7 +993,7 @@
     </p>
 
     <div class="table-container">
-      <div style="font-weight: 700; font-size: 0.88rem; color: #fff; margin-bottom: 8px;" data-i18n="lbl_sotoyu_title">
+      <div class="table-heading" style="margin-bottom: 8px;" data-i18n="lbl_sotoyu_title">
         🛁 Walkable Public Bathhouses (外湯)
       </div>
       <table>
@@ -887,10 +1104,10 @@
 
     <div class="table-container" style="max-height: 260px; overflow-y: auto;">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-        <div style="font-weight: 700; font-size: 0.84rem; color: #fff;" data-i18n="lbl_train_table_title">
+        <div class="table-heading" style="font-size: 0.84rem;" data-i18n="lbl_train_table_title">
           🕒 Daily Departures (Northbound)
         </div>
-        <select id="trainDestFilter" onchange="filterTrainTable()" style="font-size:0.78rem;padding:4px 8px;border-radius:6px;background:var(--bg);color:var(--text);border:1px solid var(--border);">
+        <select id="trainDestFilter" onchange="filterTrainTable()" style="font-size:0.78rem;padding:4px 8px;border-radius:6px;background:var(--card-bg);color:var(--text);border:1px solid var(--border);">
           <option value="all" data-i18n="train_opt_all">All Stations</option>
           <option value="ishiuchi" data-i18n="train_opt_ishiuchi">Ishiuchi (JR only)</option>
           <option value="jokoku" data-i18n="train_opt_jokoku">Jōetsu Kokusai (JR only)</option>
@@ -909,30 +1126,30 @@
           </tr>
         </thead>
         <tbody style="font-size: 0.76rem;">
-          <tr data-line="jr"><td><strong>06:34</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>07:09</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>08:02</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>08:20</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>09:03</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>09:14</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>10:30</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>10:41</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="hokuhoku"><td><strong>11:41</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>12:14</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>13:14</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>13:26</strong></td><td data-i18n="train_line_hoku_saigata">Hokuhoku (Saigata)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>14:16</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>15:12</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="jr"><td><strong>16:10</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>17:10</strong></td><td data-i18n="train_line_hoku_saigata">Hokuhoku (Saigata)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>17:18</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>18:06</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>18:51</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>20:06</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>20:33</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>21:01</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
-          <tr data-line="jr"><td><strong>21:34</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col" style="color: #34d399; font-size:0.7rem;" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
-          <tr data-line="hokuhoku"><td><strong>22:31</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col" style="color: #fbbf24; font-size:0.7rem;"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>06:34</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>07:09</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>08:02</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>08:20</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>09:03</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>09:14</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>10:30</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>10:41</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="hokuhoku"><td><strong>11:41</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>12:14</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>13:14</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>13:26</strong></td><td data-i18n="train_line_hoku_saigata">Hokuhoku (Saigata)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>14:16</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>15:12</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="jr"><td><strong>16:10</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>17:10</strong></td><td data-i18n="train_line_hoku_saigata">Hokuhoku (Saigata)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>17:18</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>18:06</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>18:51</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>20:06</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>20:33</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>21:01</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
+          <tr data-line="jr"><td><strong>21:34</strong></td><td data-i18n="train_line_jr_nagaoka">JR Joetsu (Nagaoka)</td><td class="price-col train-jr-cell" data-i18n="train_stops_jr">Ishiuchi · Jōkoku · Muikamachi</td></tr>
+          <tr data-line="hokuhoku"><td><strong>22:31</strong></td><td data-i18n="train_line_hoku_naoetsu">Hokuhoku (Naoetsu)</td><td class="price-col train-hoku-cell"><span data-i18n="train_stops_hoku">Muikamachi · Tokamachi · Matsudai</span><br><span style="opacity:0.9;" data-i18n="train_skips_note">(Skips Ishiuchi &amp; Jōkoku)</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -1008,6 +1225,40 @@
 </div>
 
 <script>
+  // === Theme Toggle (shared with transit-digitization & ski) ===
+  function updateThemeButton() {
+    const btn = document.getElementById('themeToggleBtn');
+    if (!btn) return;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    btn.textContent = isLight ? '🌙' : '☀️';
+    btn.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+    btn.setAttribute('title', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    const next = current === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('yuzawa_theme', next); } catch (e) {}
+    updateThemeButton();
+  }
+
+  (function watchSystemTheme() {
+    updateThemeButton();
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onChange = (e) => {
+      try {
+        const saved = localStorage.getItem('yuzawa_theme');
+        if (saved === 'light' || saved === 'dark') return;
+      } catch (err) {}
+      document.documentElement.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+      updateThemeButton();
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  })();
+
   // === Optional Google Sheet CMS & Analytics Config ===
   // 1. In 湯沢駅サービス_マスターデータ, go to File -> Share -> Publish to web (Services_Content CSV) and paste URL below:
   const SERVICES_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTTwj2Vw_jo0AXqklph1CLT4ZbaiwlcxEVohmbtZ3S6MVLKyKk0DJgHbMO7SMdBMgMoxZqgt8E7F1y-/pub?gid=0&single=true&output=csv';
@@ -1265,11 +1516,11 @@
       ko: "전기 자전거 대여 (서쪽 출구 안내소) ↗"
     },
     desc_ebike: {
-      en: "¥1,000 discount campaign through Nov 30, 2026",
-      jp: "2026年11月30日まで1,000円引キャンペーン中（水曜定休）",
-      zh_tr: "2026年11月30日前現折1,000日圓（週三公休）",
-      zh_si: "2026年11月30日前现折1,000日元（周三公休）",
-      ko: "2026년 11월 30일까지 1,000엔 할인 진행 중 (수요일 휴무)"
+      en: "Seasonal rental at the West Exit counter (closed Wednesdays)",
+      jp: "駅西口カウンターにて季節限定貸出（水曜定休）",
+      zh_tr: "西口櫃台季節限定租借（週三公休）",
+      zh_si: "西口柜台季节限定租借（周三公休）",
+      ko: "서쪽 출구 안내소 시즌 한정 대여 (수요일 휴무)"
     },
 
     train_opt_all: {
@@ -1591,9 +1842,9 @@
       zh_si: "漫步于西口温泉街的历史街道，探访在地餐厅与居酒屋，或参观名胜古迹与免费足汤。",
       ko: "서쪽 출구 온천가의 고즈넉한 거리를 거닐고, 현지 식당과 이자카야를 둘러보고, 명소와 족욕탕도 즐겨보세요."
     },
-        btn_yuzawa_map: { en: "Around Echigo-Yuzawa Digital Map ↗", jp: "越後湯沢デジタルマップ（散策・グルメ）↗", zh_tr: "越後湯澤數位地圖（散步・美食）↗", zh_si: "越后汤泽数字地图（散步・美食）↗", ko: "에치고유자와 디지털 맵 (산책・맛집) ↗" },
+    btn_yuzawa_map: { en: "Around Echigo-Yuzawa Digital Map ↗", jp: "越後湯沢デジタルマップ（散策・グルメ）↗", zh_tr: "越後湯澤數位地圖（散步・美食）↗", zh_si: "越后汤泽数字地图（散步・美食）↗", ko: "에치고유자와 디지털 맵 (산책・맛집) ↗" },
     desc_yuzawa_map: { en: "Interactive local guide to dining, cafes, sights & walking (JP/EN)", jp: "駅周辺の飲食店・カフェ・観光スポットをまとめて探索（日本語/EN）", zh_tr: "整合車站周邊餐廳、咖啡廳與景點的互動地圖（日/英）", zh_si: "整合车站周边餐厅、咖啡厅与景点的互动地图（日/英）", ko: "역 주변 맛집·카페·관광지 통합 인터랙티브 지도 (일/영)" },
-        rw_ticket_title: {
+    rw_ticket_title: {
       en: "🎫 Discounted Ropeway Tickets — Sold at Our Counter (West Exit)",
       jp: "🎫 ロープウェイ割引チケット（西口・雪国観光舎で販売中）",
       zh_tr: "🎫 纜車優惠票（西口・雪國觀光舍櫃台販售）",
@@ -1922,7 +2173,7 @@
       skiBtn.href = `./ski/?lang=${lang}`;
     }
 
-    const platinaCultures = { en: 'en', jp: 'ja', zh_tr: 'zh-TW', zh_si: 'zh-TW', ko: 'ko' };
+    const platinaCultures = { en: 'en', jp: 'ja', zh_tr: 'zh-TW', zh_si: 'zh-CN', ko: 'ko' };
     const platinaBtn = document.getElementById('btn-platina-link');
     if (platinaBtn) {
       platinaBtn.href = `https://platinumaps.jp/d/echigo-yuzawa?culture=${platinaCultures[lang] || 'en'}`;
