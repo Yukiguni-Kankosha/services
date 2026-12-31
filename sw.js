@@ -28,7 +28,9 @@ const PRECACHE = [
   './docs/train_info_jp.pdf',
   './docs/train_info_ko.pdf',
   './docs/train_info_zh_tr.pdf',
-  './docs/train_info_zh_si.pdf'
+  './docs/train_info_zh_si.pdf',
+  './ski/',
+  './ski/index.html'
 ];
 
 // Files staff edit: try the network first (short wait), then the saved copy.
