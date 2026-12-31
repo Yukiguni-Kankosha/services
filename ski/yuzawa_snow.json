@@ -1,6 +1,6 @@
 {
   "source": "https://www.e-yuzawa.gr.jp/ski-print/",
-  "fetched_at": "2027-01-01 06:04 JST",
+  "fetched_at": "2027-01-01 07:04 JST",
   "resorts": {
     "NAEBA": {
       "status": "",
@@ -44,10 +44,10 @@
     },
     "IWAPPARA": {
       "status": "",
-      "raw_status": "-3",
+      "raw_status": "0",
       "snow": "",
-      "temp_c": "45",
-      "updated": "2026-12-31 06:40",
+      "temp_c": "35",
+      "updated": "2027-01-01 06:12",
       "note_jp": "一部可能"
     },
     "KANDATSU": {
