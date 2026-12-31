@@ -1396,9 +1396,6 @@
   }
 
   document.getElementById('langSelect').value = currentLang;
-  document.getElementById('langSelect').addEventListener('change', (e) => {
-    currentLang = e.target.value;
-  
   function applyThemeIcon() {
     const btn = document.getElementById('themeToggleBtn');
     if (!btn) return;
@@ -1430,7 +1427,9 @@
     else if (_lightMQ.addListener) _lightMQ.addListener(_onSysTheme);
   }
 
-  applyUI();
+  document.getElementById('langSelect').addEventListener('change', (e) => {
+    currentLang = e.target.value;
+    applyUI();
   });
   document.getElementById('wxRefreshBtn').addEventListener('click', () => fetchLiveWeather(true));
   document.querySelectorAll('.filter-btn').forEach(btn => {
