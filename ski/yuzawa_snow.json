@@ -1,13 +1,13 @@
 {
   "source": "https://www.e-yuzawa.gr.jp/ski-print/",
-  "fetched_at": "2027-01-01 08:04 JST",
+  "fetched_at": "2027-01-01 09:04 JST",
   "resorts": {
     "NAEBA": {
       "status": "",
-      "raw_status": "-5",
+      "raw_status": "-2",
       "snow": "",
       "temp_c": "60",
-      "updated": "2026-12-31 08:51",
+      "updated": "2027-01-01 08:13",
       "note_jp": "一部可能"
     },
     "KAGURA": {
@@ -20,18 +20,18 @@
     },
     "SNOWWOOD": {
       "status": "",
-      "raw_status": "-３",
+      "raw_status": "1",
       "snow": "",
       "temp_c": "40",
-      "updated": "2026-12-31 07:59",
+      "updated": "2027-01-01 08:53",
       "note_jp": "一部可能"
     },
     "NAKAZATO": {
       "status": "",
-      "raw_status": "-3",
+      "raw_status": "1",
       "snow": "",
       "temp_c": "40",
-      "updated": "2026-12-31 06:33",
+      "updated": "2027-01-01 08:51",
       "note_jp": "全面可能"
     },
     "YUZAWA_PARK": {
