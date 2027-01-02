@@ -1,14 +1,14 @@
 {
   "source": "https://www.e-yuzawa.gr.jp/ski-print/",
-  "fetched_at": "2027-01-02 08:04 JST",
+  "fetched_at": "2027-01-02 09:04 JST",
   "resorts": {
     "NAEBA": {
       "status": "",
-      "raw_status": "-2",
+      "raw_status": "-11",
       "snow": "",
-      "temp_c": "60",
-      "updated": "2027-01-01 08:13",
-      "note_jp": "一部可能"
+      "temp_c": "80",
+      "updated": "2027-01-02 08:12",
+      "note_jp": "大部分可能"
     },
     "KAGURA": {
       "status": "",
@@ -20,10 +20,10 @@
     },
     "SNOWWOOD": {
       "status": "",
-      "raw_status": "1",
+      "raw_status": "-6",
       "snow": "",
-      "temp_c": "40",
-      "updated": "2027-01-01 08:53",
+      "temp_c": "60",
+      "updated": "2027-01-02 08:22",
       "note_jp": "一部可能"
     },
     "NAKAZATO": {
@@ -36,10 +36,10 @@
     },
     "YUZAWA_PARK": {
       "status": "",
-      "raw_status": "2",
+      "raw_status": "-5",
       "snow": "",
-      "temp_c": "40",
-      "updated": "2027-01-01 08:02",
+      "temp_c": "60",
+      "updated": "2027-01-02 08:21",
       "note_jp": "一部可能"
     },
     "IWAPPARA": {
@@ -52,10 +52,10 @@
     },
     "KANDATSU": {
       "status": "",
-      "raw_status": "1",
+      "raw_status": "-7",
       "snow": "",
-      "temp_c": "55",
-      "updated": "2027-01-01 07:56",
+      "temp_c": "60",
+      "updated": "2027-01-02 08:18",
       "note_jp": "大部分可能"
     },
     "NASPA": {
